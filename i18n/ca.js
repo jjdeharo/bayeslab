@@ -1,0 +1,518 @@
+(function (root, factory) {
+  const pack = factory();
+  root.BayesI18N = root.BayesI18N || {};
+  root.BayesI18N.ca = pack;
+  if (typeof module === 'object' && module.exports) module.exports = pack;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // Descripció estàndard de l'escenari malaltia/prova (freqüències en %).
+  function disease(p, V) {
+    return `Una malaltia afecta un <strong>${V.pct(p.pr)} %</strong> de la població. `
+      + `Una prova detecta un <strong>${V.pct(p.se)} %</strong> dels malalts (sensibilitat) `
+      + `i dona positiu en un <strong>${V.pct(p.fp)} %</strong> de les persones sanes (falsos positius).`;
+  }
+
+  return {
+    code: 'ca',
+    name: 'Català',
+    dir: 'ltr',
+    dateLocale: 'ca-ES',
+
+    ui: {
+      appName: 'BayesLab',
+      subject: 'Matemàtiques · 2n de Batxillerat',
+      tagline: 'Entén i practica el teorema de Bayes al teu ritme',
+      skipLink: 'Vés al contingut',
+      langLabel: 'Idioma',
+      backHome: "Torna a l'inici",
+      footerMethod: 'Metodologia: recursos adaptatius bayesians',
+
+      homeLead: 'Quatre camins que es connecten entre si: repassa la teoria, comprova si tens la base necessària, mesura el teu nivell actual del teorema de Bayes i practica just allò que més et convé.',
+
+      cardTheoryTitle: 'Teoria',
+      cardTheoryDesc: 'De la probabilitat bàsica al teorema de Bayes. Explicacions curtes amb exemples per posar-te al dia.',
+      cardTheoryAction: 'Llegir la teoria',
+      cardPrereqTitle: 'Coneixements previs',
+      cardPrereqDesc: 'Comprova si domines les bases (fraccions, probabilitat, condicionada) necessàries per entendre Bayes.',
+      cardPrereqAction: 'Comprovar la meva base',
+      cardDiagnosticTitle: 'Diagnòstic',
+      cardDiagnosticDesc: 'Una sessió adaptativa curta estima el teu nivell actual del teorema de Bayes i què convé reforçar.',
+      cardDiagnosticAction: 'Començar diagnòstic',
+      cardPracticeTitle: 'Pràctica guiada',
+      cardPracticeDesc: 'Exercicis amb pistes i explicacions, ajustats a les teves respostes recents. Sense límit i al teu ritme.',
+      cardPracticeAction: 'Practicar',
+
+      privacyTitle: 'Privadesa per disseny.',
+      privacyBody: "Tot funciona en aquest navegador i el teu progrés es desa només aquí, perquè puguis continuar un altre dia. No es demana el teu nom ni s'envia cap resposta a Internet.",
+      clearData: 'Esborrar les dades desades',
+
+      howTitle: 'Com decideix el següent exercici?',
+      howBody1: "El recurs no segueix una llista fixa. Tracta cada resposta com a evidència parcial, actualitza una distribució de probabilitats (fa servir Bayes amb tu!) i busca una activitat informativa i adequada al teu nivell actual.",
+      howBody2: "Una pista redueix el pes de l'encert. A la pràctica, l'evidència antiga perd pes de mica en mica perquè el mapa reflecteixi el teu estat recent.",
+
+      // Sessió
+      exercise: 'Exercici',
+      hintButton: 'Necessito una pista',
+      hintLabel: 'Pista',
+      checkAnswer: 'Comprovar resposta',
+      chooseAnswerError: 'Tria una opció abans de comprovar.',
+      next: 'Següent exercici',
+      seeResult: 'Veure la meva orientació',
+      finishPractice: 'Acabar',
+      reusedNote: "Exercici de repàs: com que ja n'has vist la correcció, encertar-lo compta menys en la teva estimació; fallar-lo compta igual.",
+      feedbackCorrect: 'Ben raonat',
+      feedbackReview: 'Repassem-ho',
+      hintedNote: "La pista t'ha ajudat: l'encert compta com a evidència parcial.",
+      reusedCredit: "Aquest era un exercici de repàs ja vist: l'encert compta com a evidència parcial.",
+      calmNote: 'Fem una pausa breu. El patró està sent una mica irregular. Respira, llegeix amb calma i continua quan vulguis.',
+
+      modeDiagnostic: 'Diagnòstic',
+      modePractice: 'Pràctica adaptativa',
+      modePracticeDirected: 'Pràctica dirigida',
+      modePrereq: 'Coneixements previs',
+      phaseExplore: 'Exploració inicial',
+      phaseReinforce: 'Reforç',
+      phaseCheck: 'Comprovació de base',
+
+      mapTitle: 'El teu mapa',
+      mapProvisional: 'Mapa provisional',
+      mapRecent: 'El teu mapa recent',
+      mapIntro: "Es basa en l'evidència disponible; «sense dades» no vol dir dificultat.",
+      tracking: 'Seguiment',
+
+      // Resultat (alumnat)
+      yourNextStep: 'El teu següent pas',
+      practiceNow: 'Practicar ara',
+      exportSummary: 'Desar resum local',
+      provisionalNote: "L'evidència no ha convergit del tot o el patró ha estat irregular. Interpreta aquesta orientació com a provisional.",
+      globalEstimate: 'Estimació global',
+      strengthsTitle: 'Fortaleses observades',
+      noStrengths: 'Encara no hi ha cap fortalesa amb prou evidència; això no vol dir que no existeixi.',
+      spreadKicker: 'Resultat repartit',
+      spreadTitle: "L'evidència encaixa amb més d'un nivell",
+      spreadBody: 'Per això la recomanació se centra en la tasca que convé practicar i no en una etiqueta única.',
+      hypothesesKicker: 'Idees per comprovar junts, no etiquetes',
+      hypothesesTitle: 'Convé mirar aquestes idees',
+
+      // Resultat prerequisits
+      prereqResultKicker: 'Coneixements previs',
+      prereqReviewKicker: 'Què repassar abans de Bayes',
+      prereqAllOk: 'Tens la base preparada per al teorema de Bayes',
+      prereqAllOkBody: 'No es detecten mancances en els prerequisits amb l\'evidència recollida. Pots passar al diagnòstic o directament a la pràctica.',
+      prereqReviewTitle: 'Abans de Bayes, convé repassar',
+      prereqReviewBody: "Aquestes bases apareixen poc fermes. Repassa-les a la teoria; després, el teorema de Bayes s'entén molt millor.",
+      prereqUncertain: 'Sense prou dades per confirmar',
+      goTheory: 'Anar a la teoria',
+      goDiagnostic: 'Fer el diagnòstic de Bayes',
+      reviewItem: 'Repassar',
+
+      // Vista docent
+      teacherDetails: 'Informació per al professorat',
+      teacherIntroBayes: 'Model combinat A+C: nivell ordinal global i per categories, més factors d\'error independents (prior informatiu P(error)=0,25). Les probabilitats són estimacions del recurs, no una qualificació ni una calibració psicomètrica empírica.',
+      teacherIntroPrereq: "Diagnòstic multifactorial (perfil C): un factor binari per prerequisit amb prior informatiu P(mancança)=0,25. Es reporta present / absent / indeterminat per factor, amb la seva mostra mínima d'evidència.",
+      posteriorTitle: 'Distribució posterior global',
+      stopLabel: 'Tancament',
+      personFitLabel: 'Ajust del patró (lz)',
+      categoryTable: 'Evidència per categoria',
+      thCategory: 'Categoria', thAttempts: 'Intents', thReading: 'Lectura', thTheta: 'θ esperat',
+      errorTable: "Factors d'error",
+      thHypothesis: 'Hipòtesi', thEvidence: 'Evidència', thState: 'Estat', thProb: 'Prob.',
+      prereqTable: 'Prerequisits',
+      thPrereq: 'Prerequisit',
+      checklistTitle: 'Llista breu de revisió docent',
+      checklist: [
+        'Aquests errors apareixen realment en el teu alumnat?',
+        'Hi ha alguna pregunta fora del nivell de 2n de Batxillerat?',
+        'Les solucions i explicacions són matemàticament correctes?',
+        'Falta algun cas important del teorema de Bayes?',
+        'El llenguatge és adequat per al teu grup?',
+      ],
+      openValidation: 'Obrir la validació Monte Carlo del banc',
+
+      // Estats de factor
+      stPresent: 'Hipòtesi a revisar',
+      stAbsentConfirmed: 'Absència confirmada',
+      stIndeterminate: 'Indeterminat',
+      stNoEvidence: 'Sense prou evidència',
+
+      // Etiquetes de domini (mapa)
+      lvEmpty: 'Sense dades',
+      lvEarly: 'Primer indici',
+      lvNeeds: 'Necessita reforç',
+      lvProgress: 'En procés',
+      lvSolid: 'Sòlid',
+      lvStrong: 'Repte superat',
+
+      // Confiança
+      confConsistent: 'Orientació consistent',
+      confProvisional: 'Orientació provisional',
+      confRecent: 'Mapa recent amb prou evidència',
+      confBuilding: 'Mapa encara en construcció',
+
+      // Teoria
+      theoryTitle: 'Teoria: de la probabilitat bàsica a Bayes',
+      theoryIntro: 'Vuit apartats breus. Els pots llegir en ordre o saltar al que necessitis. Els exemples fan servir percentatges i freqüències, com als problemes.',
+      theoryReviewHere: 'Repassar aquest apartat',
+      relatedTo: 'Relacionat amb',
+
+      // Genèrics
+      diagnostic: 'Diagnòstic',
+      practice: 'Pràctica',
+      attempts: 'intents',
+      startNew: 'Començar de nou',
+      resume: 'Continuar',
+      confirmRestart: "Tornar a l'inici? El teu avenç fins a l'última resposta comprovada queda desat.",
+      confirmClear: "S'esborrarà tot el progrés desat en aquest navegador. Aquesta acció no es pot desfer. Continuar?",
+      confirmNewDiagnostic: "Hi ha un diagnòstic sense acabar. Descartar-lo i començar-ne un de nou?",
+      savedDiagnosticUnfinished: (n) => `Diagnòstic sense acabar: ${n} ${n === 1 ? 'exercici respost' : 'exercicis respostos'}.`,
+      savedDiagnosticDone: (level, date) => `Diagnòstic completat (${date}): ${level}.`,
+      savedPractice: (n) => `Pràctica desada: ${n} ${n === 1 ? 'exercici acumulat' : 'exercicis acumulats'}.`,
+      savedPrereqDone: (date) => `Base comprovada (${date}).`,
+      resultStats: (n) => `${n} ${n === 1 ? 'exercici' : 'exercicis'} · les pistes i els repassos compten com a evidència parcial`,
+
+      nextStepTitle: (nextStep) => `El teu següent pas: ${nextStep}`,
+      nextStepGather: "El teu següent pas: reunir una mica més d'evidència",
+      recWeak: (name, nextStep) => `Comença per «${name}». Fes dos o tres exercicis centrats a ${nextStep} i després torna a un problema complet per comprovar que ho saps aplicar.`,
+      recNone: "Continua practicant fins a tenir almenys dos exercicis de cada bloc; llavors l'orientació serà més ferma.",
+      stopReasons: {
+        confianza: 'Confiança assolida després de complir el mínim.',
+        maximo: 'Màxim pràctic assolit.',
+        banco_agotado: 'Banc útil esgotat.',
+        alumno: "Pràctica finalitzada per l'alumne.",
+      },
+    },
+
+    levels: {
+      inicial: 'Inicial',
+      desarrollo: 'En desenvolupament',
+      consolidado: 'Consolidat',
+      avanzado: 'Avançat',
+    },
+
+    categories: {
+      representacion: {
+        name: 'Organitzar les dades', short: 'Representació',
+        desc: 'Traduir un enunciat a una taula de contingència o a un arbre de probabilitats.',
+        nextStep: 'organitzar les dades en una taula o un arbre abans de calcular',
+      },
+      probabilidad_total: {
+        name: 'Probabilitat total', short: 'Prob. total',
+        desc: 'Calcular P(E) sumant la probabilitat de totes les branques que porten a E.',
+        nextStep: 'calcular P(E) sumant totes les branques (el denominador de Bayes)',
+      },
+      formula_bayes: {
+        name: 'Fórmula de Bayes', short: 'Fórmula',
+        desc: 'Obtenir la probabilitat a posteriori P(H|E) amb el denominador complet.',
+        nextStep: 'aplicar la fórmula de Bayes amb el denominador complet',
+      },
+      interpretacion: {
+        name: 'Interpretar el resultat', short: 'Interpretació',
+        desc: 'Entendre els falsos positius, la taxa base i la diferència entre P(H|E) i P(E|H).',
+        nextStep: 'interpretar la probabilitat a posteriori i el paper de la taxa base',
+      },
+    },
+
+    prereqs: {
+      fracciones: { name: 'Fraccions i percentatges', theory: 'th_fracciones', review: 'operar amb fraccions i percentatges' },
+      prob_simple: { name: 'Probabilitat simple', theory: 'th_prob_simple', review: "la regla de Laplace i l'escala de 0 a 1" },
+      complementario: { name: 'Complementari', theory: 'th_complementario', review: 'la probabilitat del succés contrari' },
+      condicionada: { name: 'Probabilitat condicionada', theory: 'th_condicionada', review: 'el significat de P(A|B)' },
+      prob_total: { name: 'Taules i arbres', theory: 'th_representacion', review: 'llegir taules de contingència i arbres' },
+    },
+
+    factors: {
+      invierte_condicional: {
+        teacher: 'Confon P(H|E) amb P(E|H) (inverteix la condicional).',
+        student: "Comprovem si estàs confonent «probabilitat d'estar malalt donat el positiu» amb «probabilitat de donar positiu donat que estàs malalt».",
+        repair: "P(H|E) i P(E|H) no són el mateix. Fixa't en quina dada es coneix (la condició va després de la barra) i quina es busca.",
+      },
+      olvida_base: {
+        teacher: 'Ignora la probabilitat base (taxa base): respon amb la sensibilitat.',
+        student: 'Comprovem el paper de la probabilitat prèvia: encara que el test sigui molt fiable, si la malaltia és rara, molts positius són falsos.',
+        repair: 'La fiabilitat del test no és la resposta. Cal combinar-la amb la probabilitat prèvia (quants malalts hi ha de partida).',
+      },
+      denominador_incompleto: {
+        teacher: 'Calcula malament el denominador: fa servir només la branca de H i oblida P(E|no H).',
+        student: 'Comprovem el denominador: P(E) suma TOTES les branques que porten a E, també la dels sans que donen positiu.',
+        repair: 'El denominador és P(E) complet: P(H)·P(E|H) + P(no H)·P(E|no H). Faltava la branca dels falsos positius.',
+      },
+      suma_ramas: {
+        teacher: "Suma probabilitats d'una branca en lloc de multiplicar-les.",
+        student: 'Comprovem quan es multiplica i quan se suma en un arbre de probabilitats.',
+        repair: 'En recórrer una branca (dos passos seguits) es MULTIPLIQUEN les probabilitats; només se sumen branques diferents que porten al mateix succés.',
+      },
+    },
+
+    // -------------------------------------------------------------------------
+    // Teoria
+    // -------------------------------------------------------------------------
+    theory: [
+      {
+        id: 'th_prob_simple', title: 'Probabilitat bàsica', related: ['prob_simple'],
+        html: `
+          <p>La probabilitat d'un succés mesura com de possible és, en una escala de <strong>0</strong> (impossible) a <strong>1</strong> (segur). També s'expressa en percentatge.</p>
+          <p><strong>Regla de Laplace</strong> (quan tots els casos són igual de possibles):</p>
+          <p>\\( P(A) = \\dfrac{\\text{casos favorables}}{\\text{casos possibles}} \\)</p>
+          <p>Exemple: en una urna amb 3 boles vermelles i 5 blaves, \\( P(\\text{vermella}) = \\dfrac{3}{8} = 0{,}375 = 37{,}5\\,\\% \\). L'error habitual és dividir favorables entre <em>desfavorables</em> (3/5): recorda que el denominador és el <em>total</em>.</p>
+        `,
+      },
+      {
+        id: 'th_fracciones', title: 'Fraccions i percentatges', related: ['fracciones'],
+        html: `
+          <p>Una probabilitat es tracta igual com a fracció, decimal o percentatge:</p>
+          <p>\\( \\dfrac{1}{4} = 0{,}25 = 25\\,\\% \\qquad \\dfrac{3}{5} = 0{,}6 = 60\\,\\% \\)</p>
+          <p>Per passar de fracció a percentatge, divideix i multiplica per 100. Per calcular el percentatge d'una quantitat, multiplica per la fracció: el 30 % de 200 és \\( 0{,}30 \\cdot 200 = 60 \\).</p>
+          <p>En els problemes de Bayes converteixes constantment percentatges en freqüències («el 2 % de 1000 persones són 20»). Dominar aquesta conversió evita la majoria dels errors de càlcul.</p>
+        `,
+      },
+      {
+        id: 'th_complementario', title: 'Succés contrari', related: ['complementario'],
+        html: `
+          <p>El <strong>succés contrari</strong> \\( \\overline{A} \\) passa quan NO passa \\( A \\). Les seves probabilitats sumen 1:</p>
+          <p>\\( P(\\overline{A}) = 1 - P(A) \\)</p>
+          <p>Si \\( P(\\text{pluja}) = 0{,}3 \\), llavors \\( P(\\text{no pluja}) = 0{,}7 \\). Quan els successos són diversos i excloents que cobreixen tots els casos, totes les seves probabilitats sumen 1.</p>
+          <p>Això és clau en Bayes: si un test detecta el 95 % dels malalts, se li escapa el 5 %; i si dona positiu en el 8 % dels sans, encerta (negatiu) en el 92 % restant.</p>
+        `,
+      },
+      {
+        id: 'th_condicionada', title: 'Probabilitat condicionada', related: ['condicionada'],
+        html: `
+          <p>\\( P(A\\,|\\,B) \\) es llegeix «probabilitat de \\( A \\) <em>sabent que</em> ha passat \\( B \\)». Es calcula restringint-se als casos en què passa \\( B \\):</p>
+          <p>\\( P(A\\,|\\,B) = \\dfrac{P(A \\cap B)}{P(B)} \\)</p>
+          <p><strong>L'ordre importa moltíssim.</strong> \\( P(A|B) \\) i \\( P(B|A) \\) solen ser molt diferents. «La probabilitat que plogui si està ennuvolat» no és «la probabilitat que estigui ennuvolat si plou».</p>
+          <p>D'aquí surt la regla del producte: \\( P(A \\cap B) = P(B)\\cdot P(A|B) \\). Recórrer dos passos d'un arbre és multiplicar.</p>
+        `,
+      },
+      {
+        id: 'th_representacion', title: 'Taules i arbres', related: ['prob_total', 'representacion'],
+        html: `
+          <p>Gairebé tot problema de Bayes es resol organitzant les dades. Dues eines:</p>
+          <p><strong>Taula de contingència:</strong> creua dues característiques (per exemple, malalt/sa i test +/−). Cada casella és una freqüència; els marges són els totals.</p>
+          <p><strong>Arbre de probabilitats:</strong> primer es ramifica per la causa (malalt/sa) i després pel resultat (test +/−). En cada branca es <em>multipliquen</em> les probabilitats dels dos passos.</p>
+          <p>Passar l'enunciat a una d'aquestes dues representacions converteix un problema confús en un compte ordenat. Amb freqüències naturals («de 1000 persones…») gairebé es resol sol.</p>
+        `,
+      },
+      {
+        id: 'th_prob_total', title: 'Teorema de la probabilitat total', related: ['probabilidad_total'],
+        html: `
+          <p>Si un succés \\( E \\) pot arribar per diverses causes excloents \\( H_1, H_2, \\dots \\) que cobreixen tots els casos, la seva probabilitat total és la <strong>suma de totes les branques</strong>:</p>
+          <p>\\( P(E) = P(H_1)\\,P(E|H_1) + P(H_2)\\,P(E|H_2) + \\dots \\)</p>
+          <p>Amb dues causes (malalt / sa):</p>
+          <p>\\( P(+) = P(\\text{malalt})\\,P(+|\\text{malalt}) + P(\\text{sa})\\,P(+|\\text{sa}) \\)</p>
+          <p>Aquest valor és exactament el <strong>denominador</strong> del teorema de Bayes. L'error més comú és oblidar la segona branca (els falsos positius dels sans).</p>
+        `,
+      },
+      {
+        id: 'th_bayes', title: 'El teorema de Bayes', related: ['formula_bayes'],
+        html: `
+          <p>Bayes «gira» la condicional: de \\( P(E|H) \\) (el que sabem del test) a \\( P(H|E) \\) (el que volem saber del pacient):</p>
+          <p>\\( P(H|E) = \\dfrac{P(H)\\,P(E|H)}{P(E)} = \\dfrac{P(H)\\,P(E|H)}{P(H)\\,P(E|H) + P(\\overline H)\\,P(E|\\overline H)} \\)</p>
+          <p><strong>Exemple.</strong> Malaltia en l'1 % de la població; test amb 90 % de sensibilitat i 8 % de falsos positius. Si dones positiu:</p>
+          <p>\\( P(\\text{malalt}|+) = \\dfrac{0{,}01 \\cdot 0{,}90}{0{,}01 \\cdot 0{,}90 + 0{,}99 \\cdot 0{,}08} = \\dfrac{0{,}009}{0{,}0882} \\approx 0{,}102 = 10{,}2\\,\\% \\)</p>
+          <p>Només un 10 %! Encara que el test sembli fiable, com que la malaltia és rara, la majoria dels positius són falsos. Aquest és el cor del teorema.</p>
+        `,
+      },
+      {
+        id: 'th_interpretacion', title: 'Interpretar el resultat', related: ['interpretacion'],
+        html: `
+          <p>Dues idees que convé tenir sempre presents:</p>
+          <p><strong>La taxa base mana.</strong> Un test molt bo sobre una malaltia rara produeix molts falsos positius, perquè hi ha moltíssimes més persones sanes que malaltes. Ignorar la probabilitat prèvia porta a sobreestimar el risc.</p>
+          <p><strong>P(H|E) no és P(E|H).</strong> «El 90 % dels malalts donen positiu» no vol dir «el 90 % dels positius estan malalts». Confondre-les és la <em>fal·làcia de la condicional transposada</em>.</p>
+          <p>Una segona evidència (repetir el test) actualitza de nou: el posterior de la primera vegada es converteix en el prior de la segona. Així la probabilitat sí que pot pujar molt després de dos positius.</p>
+        `,
+      },
+    ],
+
+    // -------------------------------------------------------------------------
+    // Textos del banc
+    // -------------------------------------------------------------------------
+    bank: {
+      // --- Prerequisits ---
+      pf01: (p, v, V) => ({
+        prompt: `Quant és el <strong>${p.pctA} %</strong> de <strong>${p.N}</strong>?`,
+        hint: 'Multiplica la quantitat pel percentatge escrit com a decimal (per exemple, 30 % = 0,30).',
+        explanation: `El ${p.pctA} % de ${p.N} és \\( ${V.numTex(p.pctA / 100)} \\cdot ${p.N} = ${v.answer} \\).`,
+      }),
+      pf02: (p, v, V) => ({
+        prompt: `Expressa \\( ${V.fracTex(p.a, p.b)} \\) com a percentatge.`,
+        hint: 'Divideix el numerador entre el denominador i multiplica per 100.',
+        explanation: `\\( ${V.fracTex(p.a, p.b)} = ${V.numTex(p.a / p.b)} = ${V.num(v.answer)}\\,\\% \\). No es concatenen les xifres: 3/4 no és 34 %.`,
+      }),
+      pf03: (p, v, V) => ({
+        prompt: `En una bossa, <strong>${p.num1} de cada ${p.den}</strong> boles són vermelles. Quina fracció <em>no</em> són vermelles?`,
+        hint: 'Les que no són vermelles són la resta respecte del total.',
+        explanation: `Del total ${p.den}, no són vermelles \\( ${p.den} - ${p.num1} = ${v.rest} \\), és a dir, \\( ${V.fracTex(v.rest, p.den)} \\).`,
+      }),
+      ps01: (p, v, V) => ({
+        prompt: `Una urna té <strong>${p.a} boles vermelles</strong> i <strong>${p.b} blaves</strong>. En treus una a l'atzar. Quant val \\( P(\\text{vermella}) \\)?`,
+        hint: 'Regla de Laplace: favorables entre el total (vermelles + blaves).',
+        explanation: `\\( P(\\text{vermella}) = \\dfrac{${p.a}}{${p.a}+${p.b}} = \\dfrac{${p.a}}{${v.total}} = ${V.num(v.answer)} \\). El denominador és el total, no les blaves.`,
+      }),
+      ps02: (p, v, V) => ({
+        prompt: 'Quin d\'aquests valors <strong>no pot</strong> ser una probabilitat?',
+        options: [`${V.num(p.valid)}`, '0', `${V.num(p.impossible)}`, '1'],
+        hint: 'Una probabilitat sempre està entre 0 i 1 (tots dos inclosos).',
+        explanation: `\\( ${V.numTex(p.impossible)} \\) és més gran que 1, així que no pot ser una probabilitat. 0 i 1 sí que són vàlids (impossible i segur).`,
+      }),
+      pc01: (p, v, V) => ({
+        prompt: `Si \\( P(A) = ${V.num(p.pa)} \\), quant val \\( P(\\overline{A}) \\) (el succés contrari)?`,
+        hint: 'El contrari compleix P(A) + P(no A) = 1.',
+        explanation: `\\( P(\\overline{A}) = 1 - ${V.numTex(p.pa)} = ${V.num(v.answer)} \\).`,
+      }),
+      pc02: (p, v, V) => ({
+        prompt: `Un semàfor està en verd amb probabilitat \\( ${V.num(p.a)} \\) i en ambre amb \\( ${V.num(p.b)} \\). Si només pot estar en verd, ambre o vermell, quina és \\( P(\\text{vermell}) \\)?`,
+        hint: 'Els tres estats cobreixen tots els casos, així que les seves probabilitats sumen 1.',
+        explanation: `\\( P(\\text{vermell}) = 1 - ${V.numTex(p.a)} - ${V.numTex(p.b)} = ${V.num(v.answer)} \\).`,
+      }),
+      cd01: (p, v, V) => ({
+        prompt: `En un grup de <strong>${p.total}</strong> persones, <strong>${v.nb}</strong> porten ulleres i, d'aquestes, <strong>${p.ab}</strong> són esquerranes. Si tries algú que porta ulleres, quina és \\( P(\\text{esquerrana} \\mid \\text{ulleres}) \\)?`,
+        hint: 'Condicionar a «porta ulleres» vol dir mirar només dins d\'aquest grup.',
+        explanation: `\\( P(\\text{esquerrana}\\mid\\text{ulleres}) = \\dfrac{${p.ab}}{${v.nb}} = ${V.num(v.answer)} \\). Dividir entre el total (${p.total}) donaria \\( P(\\text{esquerrana i ulleres}) \\), que és una altra cosa.`,
+      }),
+      cd02: (p, v, V) => ({
+        prompt: `De <strong>${v.na}</strong> persones que fan esport, <strong>${p.ab}</strong> dormen bé. Quina és \\( P(\\text{dorm bé} \\mid \\text{fa esport}) \\)?`,
+        hint: 'La condició «fa esport» és el grup de referència: el denominador.',
+        explanation: `\\( P(\\text{dorm bé}\\mid\\text{esport}) = \\dfrac{${p.ab}}{${v.na}} = ${V.num(v.answer)} \\). Compte a no invertir la condició.`,
+      }),
+      pt01: (p, v, V) => ({
+        prompt: `La màquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de les peces i falla el <strong>${V.pct(p.c1)} %</strong>; la B fabrica la resta i falla el <strong>${V.pct(p.c2)} %</strong>. Quina és \\( P(\\text{peça defectuosa}) \\)?`,
+        hint: 'Suma les dues branques, cada una ponderada per quantes peces fabrica la seva màquina.',
+        explanation: `\\( P(\\text{def}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\). Sumar només ${V.pct(p.c1)} % + ${V.pct(p.c2)} % ignoraria quantes peces fa cada màquina.`,
+      }),
+      pt02: (p, v, V) => ({
+        prompt: `Observa la taula. Quina és la probabilitat que una persona triada a l'atzar presenti el tret <strong>E</strong>?
+          <table class="mini-table"><thead><tr><th></th><th>E</th><th>no E</th></tr></thead>
+          <tbody><tr><th>Grup A</th><td>${p.ae}</td><td>${p.aNe}</td></tr>
+          <tr><th>Grup B</th><td>${p.be}</td><td>${p.bNe}</td></tr></tbody></table>`,
+        hint: 'Suma tota la columna E i divideix entre el total de persones.',
+        explanation: `Amb E hi ha \\( ${p.ae}+${p.be}=${v.ne} \\) de \\( ${v.total} \\): \\( P(E) = \\dfrac{${v.ne}}{${v.total}} = ${V.num(v.answer)} \\).`,
+      }),
+
+      ps03: (p, v, V) => ({
+        prompt: `Un dau de 6 cares té <strong>${p.k}</strong> ${p.k === 1 ? 'cara pintada' : 'cares pintades'} de vermell. El llences. Quina és \\( P(\\text{surt vermella}) \\)?`,
+        hint: 'Regla de Laplace: cares vermelles entre el total de cares (6).',
+        explanation: `\\( P(\\text{vermella}) = \\dfrac{${p.k}}{6} = ${V.num(v.answer)} \\). El denominador és el total de cares, no les que no són vermelles.`,
+      }),
+      pc03: (p, v, V) => ({
+        prompt: `En una diana, la probabilitat de fer diana a la zona vermella és \\( ${V.num(p.x)} \\). Quina és la probabilitat de <strong>no</strong> fer-la al vermell?`,
+        hint: 'Fer-la al vermell i no fer-la al vermell són successos contraris: sumen 1.',
+        explanation: `\\( P(\\text{no vermell}) = 1 - ${V.numTex(p.x)} = ${V.num(v.answer)} \\).`,
+      }),
+      cd03: (p, v, V) => ({
+        prompt: `En una classe de <strong>${p.total}</strong> alumnes, <strong>${p.nb}</strong> estudien idiomes i, d'aquests, <strong>${p.ab}</strong> toquen un instrument. Si tries algú que estudia idiomes, quina és \\( P(\\text{instrument} \\mid \\text{idiomes}) \\)?`,
+        hint: 'Condicionar a «estudia idiomes» vol dir mirar només dins d\'aquest grup.',
+        explanation: `\\( P(\\text{instrument}\\mid\\text{idiomes}) = \\dfrac{${p.ab}}{${p.nb}} = ${V.num(v.answer)} \\). Dividir entre el total (${p.total}) donaria la probabilitat conjunta, no la condicionada.`,
+      }),
+      pt03p: (p, v, V) => ({
+        prompt: `Una caixa A (proporció \\( ${V.num(p.w1)} \\)) dona premi amb probabilitat \\( ${V.num(p.c1)} \\); la caixa B (la resta) amb \\( ${V.num(p.c2)} \\). Tries caixa a l'atzar i treus una bola. Quina és \\( P(\\text{premi}) \\)?`,
+        hint: 'Probabilitat total: suma cada branca (caixa × premi d\'aquesta caixa).',
+        explanation: `\\( P(\\text{premi}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\). No se sumen ${V.pct(p.c1)} % + ${V.pct(p.c2)} % sense ponderar.`,
+      }),
+
+      // --- Bayes: representació ---
+      rp01: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Quina proporció de la població està <strong>malalta i dona positiu</strong>?`,
+        hint: 'És una sola branca de l\'arbre: primer malalt, després positiu. Es multipliquen.',
+        explanation: `\\( P(\\text{malalt} \\cap +) = P(\\text{malalt})\\cdot P(+|\\text{malalt}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} = ${V.num(v.answer)} \\). Recórrer una branca és multiplicar, no sumar.`,
+      }),
+      rp02: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Quina proporció de la població està <strong>malalta però dona negatiu</strong> (un fals negatiu)?`,
+        hint: 'Branca: malalt i després negatiu. P(negatiu | malalt) és el complementari de la sensibilitat.',
+        explanation: `\\( P(\\text{malalt} \\cap -) = ${V.numTex(p.pr)}\\cdot(1-${V.numTex(p.se)}) = ${V.numTex(p.pr)}\\cdot${V.numTex(1 - p.se)} = ${V.num(v.answer)} \\).`,
+      }),
+      rp03: (p, v, V) => ({
+        prompt: `Una taula recull ${p.total} persones segons tinguin la condició <strong>H</strong> i segons el resultat <strong>E</strong>:
+          <table class="mini-table"><thead><tr><th></th><th>E</th><th>no E</th></tr></thead>
+          <tbody><tr><th>H</th><td>${p.he}</td><td>${p.hNe}</td></tr>
+          <tr><th>no H</th><td>${p.nhe}</td><td>${p.total - p.he - p.hNe - p.nhe}</td></tr></tbody></table>
+          De les persones amb <strong>E</strong>, quina proporció té <strong>H</strong>? És a dir, \\( P(H|E) \\).`,
+        hint: 'Mira només la columna E. Quina fracció d\'aquesta columna està a la fila H?',
+        explanation: `Amb E hi ha \\( ${p.he}+${p.nhe}=${v.ne} \\), i d'aquestes \\( ${p.he} \\) tenen H: \\( P(H|E) = \\dfrac{${p.he}}{${v.ne}} = ${V.num(v.answer)} \\). Dividir per la fila H (${v.nh}) donaria \\( P(E|H) \\).`,
+      }),
+      rp04: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Quina proporció de la població està <strong>sana però dona positiu</strong> (un fals positiu)?`,
+        hint: 'Branca dels sans: P(sa) per P(positiu | sa). P(sa) = 1 − P(malalt).',
+        explanation: `\\( P(\\text{sa} \\cap +) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
+      }),
+
+      // --- Bayes: probabilitat total ---
+      tp01: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Quina és la probabilitat que una persona qualsevol <strong>doni positiu</strong>, \\( P(+) \\)?`,
+        hint: 'Suma les dues branques que porten a positiu: la dels malalts i la dels sans.',
+        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). No n'hi ha prou amb la branca dels malalts: els sans també donen positius.`,
+      }),
+      tp02: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Calcula \\( P(+) \\), la probabilitat total de donar positiu.`,
+        hint: 'Cada versemblança va ponderada per la seva probabilitat prèvia abans de sumar.',
+        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Sumar ${V.pct(p.se)} % + ${V.pct(p.fp)} % (sense ponderar) no té sentit.`,
+      }),
+      tp03: (p, v, V) => ({
+        prompt: `Una urna A (proporció \\( ${V.num(p.w1)} \\)) dona premi amb probabilitat \\( ${V.num(p.c1)} \\); la urna B (la resta) amb \\( ${V.num(p.c2)} \\). Tries urna a l'atzar i després bola. Quina és \\( P(\\text{premi}) \\)?`,
+        hint: 'Probabilitat total: suma cada branca (urna × premi d\'aquesta urna).',
+        explanation: `\\( P(\\text{premi}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\).`,
+      }),
+      tp04: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Amb una malaltia tan rara, calcula la probabilitat total de positiu \\( P(+) \\) (fixa't en quant pesa la branca dels sans).`,
+        hint: 'La branca dels sans, encara que cadascun falli poc, és enorme perquè gairebé tots estan sans.',
+        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Els falsos positius dominen perquè hi ha moltíssims sans.`,
+      }),
+
+      // --- Bayes: fórmula ---
+      bf01: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Si una persona <strong>dona positiu</strong>, quina és la probabilitat que <strong>estigui malalta</strong>, \\( P(\\text{malalt}|+) \\)?`,
+        hint: 'Numerador: la branca dels malalts positius. Denominador: tots els positius.',
+        explanation: `\\( P(\\text{malalt}|+) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)}} = ${V.num(v.answer)} \\). La sensibilitat (${V.pct(p.se)} %) no és la resposta.`,
+      }),
+      bf02: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Calcula \\( P(\\text{malalt}|+) \\) amb la fórmula de Bayes.`,
+        hint: 'El denominador és P(+) complet, incloent-hi els falsos positius dels sans.',
+        explanation: `\\( P(\\text{malalt}|+) = \\dfrac{${V.numTex(v.num)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\). Si el denominador fos només el numerador, sortiria el 100 %: falta la branca dels sans.`,
+      }),
+      bf03: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Quina és \\( P(\\text{malalt}|+) \\)? Distingeix-la bé de \\( P(+|\\text{malalt}) \\).`,
+        hint: 'Et demanen P(malalt | positiu), no P(positiu | malalt). No són el mateix.',
+        explanation: `\\( P(\\text{malalt}|+) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\), molt diferent de \\( P(+|\\text{malalt}) = ${V.pct(p.se)}\\,\\% \\).`,
+      }),
+      bf04: (p, v, V) => ({
+        prompt: `En una ciutat de <strong>${p.total}</strong> habitants, <strong>${p.ill}</strong> tenen la malaltia. El test detecta un <strong>${V.pct(p.se)} %</strong> dels malalts i dona positiu en un <strong>${V.pct(p.fp)} %</strong> dels sans. Si algú dona positiu, quina és la probabilitat que estigui malalt?`,
+        hint: 'Compta positius: malalts que encerten i sans que fallen. Malalt entre el total de positius.',
+        explanation: `Positius certs: \\( ${v.truePos} \\); falsos positius: \\( ${v.falsePos} \\). \\( P(\\text{malalt}|+) = \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
+      }),
+
+      // --- Bayes: interpretació (conceptuals) ---
+      in01: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Una persona dona <strong>positiu</strong>. Quina afirmació és la més correcta?`,
+        options: [
+          `Gairebé segur que està malalta, perquè el test encerta el ${V.pct(p.se)} %.`,
+          'Encara és força probable que sigui un fals positiu, perquè la malaltia és molt rara.',
+          'És impossible dir res sense repetir el test.',
+          "La probabilitat d'estar malalta és exactament del 50 %.",
+        ],
+        hint: 'Pensa en quanta gent sana hi ha comparada amb la malalta.',
+        explanation: 'Com que la malaltia és rara, hi ha moltíssims més sans; els seus falsos positius superen de bon tros els veritables positius, així que un positiu aïllat deixa la probabilitat encara baixa.',
+      }),
+      in02: (p, v, V) => ({
+        prompt: `Un test té una sensibilitat del <strong>${V.pct(p.se)} %</strong>: \\( P(+|\\text{malalt}) = ${V.pct(p.se)}\\,\\% \\). Què significa exactament?`,
+        options: [
+          `Que el ${V.pct(p.se)} % dels qui donen positiu estan malalts.`,
+          `Que el ${V.pct(p.se)} % de la població està malalta.`,
+          `Que el ${V.pct(p.se)} % dels malalts donen positiu en el test.`,
+          `Que el test s'equivoca el ${V.pct(p.se)} % de les vegades.`,
+        ],
+        hint: 'La condició (després de la barra) és «estar malalt». Es parteix dels malalts.',
+        explanation: `\\( P(+|\\text{malalt}) \\) parteix dels malalts i mesura quants donen positiu. Dir que «el ${V.pct(p.se)} % dels positius estan malalts» és \\( P(\\text{malalt}|+) \\): la condicional invertida.`,
+      }),
+      in03: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Tot i que el test és fiable, quina és realment \\( P(\\text{malalt}|+) \\) després d'un positiu?`,
+        hint: 'Aplica Bayes: combina la probabilitat prèvia amb la fiabilitat del test.',
+        explanation: `\\( P(\\text{malalt}|+) = ${V.num(v.answer)} \\), lluny del ${V.pct(p.se)} % de sensibilitat. La probabilitat prèvia baixa arrossega el resultat cap avall.`,
+      }),
+      in04: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Després d'un primer positiu, \\( P(\\text{malalt}) \\) puja a \\( ${V.num(v.post1)} \\). Repeteixes un test independent i <strong>torna a donar positiu</strong>. Quina és ara la probabilitat d'estar malalt?`,
+        hint: 'El posterior anterior es converteix en la nova probabilitat prèvia. Aplica Bayes una altra vegada.',
+        explanation: `Amb prior \\( ${V.num(v.post1)} \\): \\( P(\\text{malalt}|++) = ${V.num(v.answer)} \\). Dues evidències independents s'acumulen, per això ara sí que puja molt.`,
+      }),
+    },
+  };
+});

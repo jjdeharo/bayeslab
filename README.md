@@ -2,7 +2,7 @@
 
 Recurso web estático para **entender y practicar el teorema de Bayes** con nivel de 2.º de Bachillerato. Es autoexplicativo a partir de la probabilidad básica y funciona íntegramente en el navegador, sin backend y sin recoger datos personales.
 
-Idiomas previstos: **español, catalán, gallego, euskera e inglés**. Esta versión entrega el **español completo** con la arquitectura de internacionalización lista; los demás idiomas se añaden copiando y traduciendo `i18n/es.js`.
+Idiomas previstos: **español, catalán, gallego, euskera e inglés**. Esta versión incluye **español y catalán** completos, con la arquitectura de internacionalización lista; los demás idiomas se añaden copiando y traduciendo `i18n/es.js`.
 
 ## Uso
 
