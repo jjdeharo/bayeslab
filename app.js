@@ -832,23 +832,28 @@
 
     // Prerrequisitos
     const prereqStatus = byId('prereq-status');
-    if (store.prereqInProgress) { prereqStatus.hidden = false; prereqStatus.textContent = dict.savedDiagnosticUnfinished(store.prereqInProgress.answered); }
-    else if (store.prereq) { prereqStatus.hidden = false; prereqStatus.textContent = dict.savedPrereqDone(formatDate(store.prereq.finishedAt)); }
-    else prereqStatus.hidden = true;
+    const viewPrereq = byId('view-prereq');
+    if (store.prereqInProgress) { prereqStatus.hidden = false; prereqStatus.textContent = dict.savedDiagnosticUnfinished(store.prereqInProgress.answered); viewPrereq.hidden = true; }
+    else if (store.prereq) { prereqStatus.hidden = false; prereqStatus.textContent = dict.savedPrereqDone(formatDate(store.prereq.finishedAt)); viewPrereq.hidden = false; viewPrereq.textContent = dict.viewResults; }
+    else { prereqStatus.hidden = true; viewPrereq.hidden = true; }
 
     // Diagnóstico
     const diagStatus = byId('diagnostic-status');
     const startDiag = byId('start-diagnostic');
     const resumeDiag = byId('resume-diagnostic');
+    const viewDiag = byId('view-diagnostic');
     if (store.diagnosticInProgress) {
       diagStatus.hidden = false; diagStatus.textContent = dict.savedDiagnosticUnfinished(store.diagnosticInProgress.answered);
       resumeDiag.hidden = false; resumeDiag.textContent = dict.resume;
+      viewDiag.hidden = true;
       startDiag.textContent = dict.startNew; startDiag.className = 'button ghost wide';
     } else if (store.diagnostic) {
       diagStatus.hidden = false; diagStatus.textContent = dict.savedDiagnosticDone(levelNameFor(store.diagnostic.state), formatDate(store.diagnostic.finishedAt));
-      resumeDiag.hidden = true; startDiag.textContent = dict.cardDiagnosticAction; startDiag.className = 'button primary wide';
+      resumeDiag.hidden = true;
+      viewDiag.hidden = false; viewDiag.textContent = dict.viewResults; viewDiag.className = 'button primary wide';
+      startDiag.textContent = dict.startNew; startDiag.className = 'button ghost wide';
     } else {
-      diagStatus.hidden = true; resumeDiag.hidden = true;
+      diagStatus.hidden = true; resumeDiag.hidden = true; viewDiag.hidden = true;
       startDiag.textContent = dict.cardDiagnosticAction; startDiag.className = 'button primary wide';
     }
 
@@ -866,6 +871,19 @@
   }
 
   function goHome() { renderWelcome(); showScreen('welcome-screen'); }
+
+  // Reabre el resultado de un diagnóstico o prerrequisito ya terminado
+  // reviviendo su instantánea guardada, sin alterar el progreso almacenado.
+  function viewSavedResult(kind) {
+    const store = loadStore();
+    const saved = store[kind];
+    if (!saved || !saved.state) return;
+    state = reviveState(saved.state);
+    currentQuestion = null;
+    renderResult();
+    showScreen('result-screen');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function confirmRestart() {
     if (!state || !state.answered || window.confirm(ui().confirmRestart)) { state = null; currentQuestion = null; goHome(); }
@@ -925,6 +943,8 @@
     byId('start-prereq').addEventListener('click', () => startPrereq(Boolean(loadStore().prereqInProgress)));
     byId('start-diagnostic').addEventListener('click', () => startDiagnostic(false));
     byId('resume-diagnostic').addEventListener('click', () => startDiagnostic(true));
+    byId('view-diagnostic').addEventListener('click', () => viewSavedResult('diagnostic'));
+    byId('view-prereq').addEventListener('click', () => viewSavedResult('prereq'));
     byId('start-practice').addEventListener('click', () => startPractice(null));
     byId('hint-button').addEventListener('click', showHint);
     byId('answer-form').addEventListener('submit', submitAnswer);

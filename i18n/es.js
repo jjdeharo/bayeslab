@@ -162,6 +162,7 @@
       attempts: 'intentos',
       startNew: 'Empezar de nuevo',
       resume: 'Continuar',
+      viewResults: 'Ver resultados',
       confirmRestart: '¿Volver al inicio? Tu avance hasta la última respuesta comprobada queda guardado.',
       confirmClear: 'Se borrará todo el progreso guardado en este navegador. Esta acción no se puede deshacer. ¿Continuar?',
       confirmNewDiagnostic: 'Hay un diagnóstico sin terminar. ¿Descartarlo y empezar uno nuevo?',

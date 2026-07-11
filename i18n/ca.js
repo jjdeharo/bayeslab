@@ -162,6 +162,7 @@
       attempts: 'intents',
       startNew: 'Començar de nou',
       resume: 'Continuar',
+      viewResults: 'Veure resultats',
       confirmRestart: "Tornar a l'inici? El teu avenç fins a l'última resposta comprovada queda desat.",
       confirmClear: "S'esborrarà tot el progrés desat en aquest navegador. Aquesta acció no es pot desfer. Continuar?",
       confirmNewDiagnostic: "Hi ha un diagnòstic sense acabar. Descartar-lo i començar-ne un de nou?",
