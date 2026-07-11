@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BayesLab · Validación Monte Carlo (autor)</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="variants.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="validation-core.js"></script>
+  <style>
+    .val-wrap { max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; }
+    .val-wrap table { border-collapse: collapse; width: 100%; margin: 0.6rem 0 1.4rem; }
+    .val-wrap th, .val-wrap td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: right; }
+    .val-wrap th:first-child, .val-wrap td:first-child { text-align: left; }
+    .val-controls { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+    .warn { color: var(--danger); font-weight: 700; }
+    .ok { color: var(--success); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="val-wrap">
+    <p class="eyebrow">Herramienta del autor · no forma parte de la actividad del alumno</p>
+    <h1>Validación Monte Carlo</h1>
+    <p>Genera respondentes sintéticos <strong>bajo el propio modelo</strong> y mide con qué fiabilidad el diseño separa niveles y factores. Es una propiedad del test (separabilidad), <strong>no</strong> una validación empírica: los respondentes salen del mismo modelo, así que mide si el diseño discrimina, no si los parámetros reflejan la realidad.</p>
+
+    <div class="val-controls">
+      <label>Simulaciones por hipótesis: <input id="sims" type="number" value="500" min="50" max="3000" step="50"></label>
+      <label>Semilla: <input id="seed" type="number" value="20260711"></label>
+      <button id="run" class="button primary" type="button">Ejecutar</button>
+      <span id="status"></span>
+    </div>
+
+    <div id="report"></div>
+    <p><a href="index.html">← Volver al recurso</a></p>
+  </div>
+
+  <script>
+    (function () {
+      const pct = (x) => `${(x * 100).toFixed(1)} %`;
+      const byId = (id) => document.getElementById(id);
+
+      function levelTable(level) {
+        const head = `<tr><th>Real \\ Diagnosticado</th>${level.labels.map((l) => `<th>${l}</th>`).join('')}<th>Acierto</th></tr>`;
+        const rows = level.confusion.map((row, i) =>
+          `<tr><th>${level.labels[i]}</th>${row.map((c, j) => `<td${i === j ? ' style="font-weight:700"' : ''}>${c}</td>`).join('')}<td>${pct(level.perHypothesis[i])}</td></tr>`
+        ).join('');
+        return `<h2>Nivel global (diagnóstico)</h2>
+          <p>Exactitud equilibrada: <strong>${pct(level.balancedAccuracy)}</strong> · longitud media: ${level.meanLength.toFixed(2)} · provisionales: ${pct(level.provisionalRate)}</p>
+          <table>${head}${rows}</table>`;
+      }
+
+      function factorTable(title, block) {
+        const rows = block.labels.map((id) => {
+          const f = block.perFactor[id];
+          return `<tr><th>${id}</th><td>${pct(f.sensitivity)}</td><td>${pct(f.specificity)}</td><td>${pct(f.balanced)}</td></tr>`;
+        }).join('');
+        return `<h2>${title}</h2>
+          <p>Exactitud equilibrada media: <strong>${pct(block.balancedAccuracy)}</strong> · longitud media: ${block.meanLength.toFixed(2)} · indeterminados: ${pct(block.indeterminateRate)}</p>
+          <table><tr><th>Factor</th><th>Sensibilidad</th><th>Especificidad</th><th>Equilibrada</th></tr>${rows}</table>`;
+      }
+
+      function run() {
+        const sims = Math.max(50, Number(byId('sims').value) || 500);
+        const seed = Number(byId('seed').value) || 20260711;
+        byId('status').textContent = 'Ejecutando…';
+        byId('run').disabled = true;
+        setTimeout(() => {
+          const report = window.BayesValidation.runAll(sims, seed);
+          const worst = Math.min(
+            ...report.level.perHypothesis,
+            ...report.errors.labels.map((id) => report.errors.perFactor[id].balanced),
+            ...report.prereqs.labels.map((id) => report.prereqs.perFactor[id].balanced),
+          );
+          const verdict = worst < 0.70
+            ? `<p class="warn">⚠ Alguna hipótesis/factor por debajo del 70 % (${pct(worst)}): revisa dificultades, verosimilitudes o añade ítems.</p>`
+            : `<p class="ok">Todas las hipótesis y factores por encima del 70 % (mínimo ${pct(worst)}).</p>`;
+          byId('report').innerHTML = levelTable(report.level)
+            + factorTable('Factores de error de Bayes', report.errors)
+            + factorTable('Prerrequisitos', report.prereqs)
+            + verdict;
+          byId('status').textContent = `Hecho (${sims} sim./hipótesis, semilla ${seed}).`;
+          byId('run').disabled = false;
+        }, 30);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => { byId('run').addEventListener('click', run); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "bayeslab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explicación y práctica adaptativa del teorema de Bayes para 2.º de Bachillerato (es, ca, gl, eu, en)",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.js",
+    "verify:variants": "node scripts/verify-variants.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
