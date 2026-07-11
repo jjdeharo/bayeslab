@@ -436,6 +436,11 @@
         hint: 'Branca dels sans: P(sa) per P(positiu | sa). P(sa) = 1 − P(malalt).',
         explanation: `\\( P(\\text{sa} \\cap +) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
       }),
+      rp05: (p, v, V) => ({
+        prompt: `En un taller, la màquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de les peces i la màquina B la resta. Surten defectuoses el <strong>${V.pct(p.c1)} %</strong> de les peces d'A i el <strong>${V.pct(p.c2)} %</strong> de les de B. Triada una peça a l'atzar, quina és la probabilitat que sigui <strong>de B i defectuosa</strong>?`,
+        hint: "És una branca de l'arbre: primer B, després defectuosa. Les probabilitats d'una branca es multipliquen.",
+        explanation: `\\( P(B \\cap D) = P(B)\\cdot P(D|B) = ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\). Sumar \\( ${V.numTex(v.w2)} + ${V.numTex(p.c2)} \\) barreja dues probabilitats que no es refereixen al mateix experiment.`,
+      }),
 
       // --- Bayes: probabilitat total ---
       tp01: (p, v, V) => ({
@@ -458,6 +463,11 @@
         hint: 'La branca dels sans, encara que cadascun falli poc, és enorme perquè gairebé tots estan sans.',
         explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Els falsos positius dominen perquè hi ha moltíssims sans.`,
       }),
+      tp05: (p, v, V) => ({
+        prompt: `Una botiga rep articles de tres proveïdors: el <strong>${V.pct(p.w1)} %</strong> del primer, el <strong>${V.pct(p.w2)} %</strong> del segon i la resta del tercer. Presenten defectes el <strong>${V.pct(p.c1)} %</strong>, el <strong>${V.pct(p.c2)} %</strong> i el <strong>${V.pct(p.c3)} %</strong> dels seus articles, respectivament. Quina és la probabilitat que un article triat a l'atzar sigui <strong>defectuós</strong>?`,
+        hint: 'Probabilitat total amb tres branques: suma cada proveïdor multiplicat per la seva taxa de defectes.',
+        explanation: `\\( P(D) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(p.w2)}\\cdot${V.numTex(p.c2)} + ${V.numTex(v.w3)}\\cdot${V.numTex(p.c3)} = ${V.num(v.answer)} \\). Quedar-se amb una sola branca oblida els defectes dels altres proveïdors.`,
+      }),
 
       // --- Bayes: fórmula ---
       bf01: (p, v, V) => ({
@@ -479,6 +489,11 @@
         prompt: `En una ciutat de <strong>${p.total}</strong> habitants, <strong>${p.ill}</strong> tenen la malaltia. El test detecta un <strong>${V.pct(p.se)} %</strong> dels malalts i dona positiu en un <strong>${V.pct(p.fp)} %</strong> dels sans. Si algú dona positiu, quina és la probabilitat que estigui malalt?`,
         hint: 'Compta positius: malalts que encerten i sans que fallen. Malalt entre el total de positius.',
         explanation: `Positius certs: \\( ${v.truePos} \\); falsos positius: \\( ${v.falsePos} \\). \\( P(\\text{malalt}|+) = \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
+      }),
+      bf05: (p, v, V) => ({
+        prompt: `La màquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de les peces i la B la resta. Surten defectuoses el <strong>${V.pct(p.c1)} %</strong> de les peces d'A i el <strong>${V.pct(p.c2)} %</strong> de les de B. Si una peça triada a l'atzar <strong>resulta defectuosa</strong>, quina és la probabilitat que l'hagi fabricada <strong>A</strong>?`,
+        hint: "Et demanen P(A | defectuosa), no P(defectuosa | A). Bayes: branca defectuosa d'A entre totes les branques defectuoses.",
+        explanation: `\\( P(A|D) = \\dfrac{${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)}}{${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)}} = ${V.num(v.answer)} \\), molt diferent de \\( P(D|A) = ${V.pct(p.c1)}\\,\\% \\).`,
       }),
 
       // --- Bayes: interpretació (conceptuals) ---
@@ -513,6 +528,17 @@
         prompt: `${disease(p, V)}<br>Després d'un primer positiu, \\( P(\\text{malalt}) \\) puja a \\( ${V.num(v.post1)} \\). Repeteixes un test independent i <strong>torna a donar positiu</strong>. Quina és ara la probabilitat d'estar malalt?`,
         hint: 'El posterior anterior es converteix en la nova probabilitat prèvia. Aplica Bayes una altra vegada.',
         explanation: `Amb prior \\( ${V.num(v.post1)} \\): \\( P(\\text{malalt}|++) = ${V.num(v.answer)} \\). Dues evidències independents s'acumulen, per això ara sí que puja molt.`,
+      }),
+      in05: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Amb aquestes dades, \\( P(\\text{malalt}|+) \\approx ${V.pct(v.post)}\\,\\% \\). Si la malaltia fos <strong>molt més freqüent</strong> i el test no canviés, què passaria amb \\( P(\\text{malalt}|+) \\)?`,
+        options: [
+          'No canviaria, perquè la fiabilitat del test és la mateixa.',
+          'Augmentaria, perquè la probabilitat prèvia pesa en el resultat.',
+          'Disminuiria, perquè hi hauria més falsos positius.',
+          'Passaria a ser exactament la sensibilitat del test.',
+        ],
+        hint: 'La fórmula de Bayes combina el test amb la probabilitat prèvia. Si canvia la prèvia, canvia el resultat.',
+        explanation: 'El posterior depèn del test i de la probabilitat prèvia: amb més malalts, els positius vertaders pesen més davant dels falsos positius i \\( P(\\text{malalt}|+) \\) puja. Pensar que només compta el test és oblidar la taxa base.',
       }),
     },
   };

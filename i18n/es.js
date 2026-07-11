@@ -439,6 +439,11 @@
         hint: 'Rama de los sanos: P(sano) por P(positivo | sano). P(sano) = 1 − P(enfermo).',
         explanation: `\\( P(\\text{sano} \\cap +) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
       }),
+      rp05: (p, v, V) => ({
+        prompt: `En un taller, la máquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de las piezas y la máquina B el resto. Salen defectuosas el <strong>${V.pct(p.c1)} %</strong> de las piezas de A y el <strong>${V.pct(p.c2)} %</strong> de las de B. Elegida una pieza al azar, ¿cuál es la probabilidad de que sea <strong>de B y defectuosa</strong>?`,
+        hint: 'Es una rama del árbol: primero B, luego defectuosa. Las probabilidades de una rama se multiplican.',
+        explanation: `\\( P(B \\cap D) = P(B)\\cdot P(D|B) = ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\). Sumar \\( ${V.numTex(v.w2)} + ${V.numTex(p.c2)} \\) mezcla dos probabilidades que no se refieren al mismo experimento.`,
+      }),
 
       // --- Bayes: probabilidad total ---
       tp01: (p, v, V) => ({
@@ -461,6 +466,11 @@
         hint: 'La rama de los sanos, aunque cada uno falle poco, es enorme porque casi todos están sanos.',
         explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Los falsos positivos dominan porque hay muchísimos sanos.`,
       }),
+      tp05: (p, v, V) => ({
+        prompt: `Una tienda recibe artículos de tres proveedores: el <strong>${V.pct(p.w1)} %</strong> del primero, el <strong>${V.pct(p.w2)} %</strong> del segundo y el resto del tercero. Presentan defectos el <strong>${V.pct(p.c1)} %</strong>, el <strong>${V.pct(p.c2)} %</strong> y el <strong>${V.pct(p.c3)} %</strong> de sus artículos, respectivamente. ¿Cuál es la probabilidad de que un artículo elegido al azar sea <strong>defectuoso</strong>?`,
+        hint: 'Probabilidad total con tres ramas: suma cada proveedor multiplicado por su tasa de defectos.',
+        explanation: `\\( P(D) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(p.w2)}\\cdot${V.numTex(p.c2)} + ${V.numTex(v.w3)}\\cdot${V.numTex(p.c3)} = ${V.num(v.answer)} \\). Quedarse con una sola rama olvida los defectos de los otros proveedores.`,
+      }),
 
       // --- Bayes: fórmula ---
       bf01: (p, v, V) => ({
@@ -482,6 +492,11 @@
         prompt: `En una ciudad de <strong>${p.total}</strong> habitantes, <strong>${p.ill}</strong> tienen la enfermedad. El test detecta al <strong>${V.pct(p.se)} %</strong> de los enfermos y da positivo en el <strong>${V.pct(p.fp)} %</strong> de los sanos. Si alguien da positivo, ¿cuál es la probabilidad de que esté enfermo?`,
         hint: 'Cuenta positivos: enfermos que aciertan y sanos que fallan. Enfermo entre el total de positivos.',
         explanation: `Positivos ciertos: \\( ${v.truePos} \\); falsos positivos: \\( ${v.falsePos} \\). \\( P(\\text{enf}|+) = \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
+      }),
+      bf05: (p, v, V) => ({
+        prompt: `La máquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de las piezas y la B el resto. Salen defectuosas el <strong>${V.pct(p.c1)} %</strong> de las piezas de A y el <strong>${V.pct(p.c2)} %</strong> de las de B. Si una pieza elegida al azar <strong>resulta defectuosa</strong>, ¿cuál es la probabilidad de que la haya fabricado <strong>A</strong>?`,
+        hint: 'Te piden P(A | defectuosa), no P(defectuosa | A). Bayes: rama defectuosa de A entre todas las ramas defectuosas.',
+        explanation: `\\( P(A|D) = \\dfrac{${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)}}{${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)}} = ${V.num(v.answer)} \\), muy distinta de \\( P(D|A) = ${V.pct(p.c1)}\\,\\% \\).`,
       }),
 
       // --- Bayes: interpretación (conceptuales) ---
@@ -516,6 +531,17 @@
         prompt: `${disease(p, V)}<br>Tras un primer positivo, \\( P(\\text{enf}) \\) sube a \\( ${V.num(v.post1)} \\). Repites un test independiente y <strong>vuelve a dar positivo</strong>. ¿Cuál es ahora la probabilidad de estar enfermo?`,
         hint: 'El posterior anterior se convierte en la nueva probabilidad previa. Aplica Bayes otra vez.',
         explanation: `Con prior \\( ${V.num(v.post1)} \\): \\( P(\\text{enf}|++) = ${V.num(v.answer)} \\). Dos evidencias independientes se acumulan, por eso ahora sí sube mucho.`,
+      }),
+      in05: (p, v, V) => ({
+        prompt: `${disease(p, V)}<br>Con estos datos, \\( P(\\text{enf}|+) \\approx ${V.pct(v.post)}\\,\\% \\). Si la enfermedad fuera <strong>mucho más frecuente</strong> y el test no cambiara, ¿qué pasaría con \\( P(\\text{enf}|+) \\)?`,
+        options: [
+          'No cambiaría, porque la fiabilidad del test es la misma.',
+          'Aumentaría, porque la probabilidad previa pesa en el resultado.',
+          'Disminuiría, porque habría más falsos positivos.',
+          'Pasaría a ser exactamente la sensibilidad del test.',
+        ],
+        hint: 'La fórmula de Bayes combina el test con la probabilidad previa. Si cambia la previa, cambia el resultado.',
+        explanation: 'El posterior depende del test y de la probabilidad previa: con más enfermos, los positivos verdaderos pesan más frente a los falsos positivos y \\( P(\\text{enf}|+) \\) sube. Pensar que solo cuenta el test es olvidar la tasa base.',
       }),
     },
   };

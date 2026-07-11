@@ -461,6 +461,27 @@
       },
       check(p, v) { return [v.answer, (1 - p.pr) * p.fp]; },
     },
+    {
+      id: 'rp05', phase: 'bayes', category: 'representacion', difficulty: 2,
+      factor: 'suma_ramas', optionCount: 4, correct: 0, trap: 3,
+      params(random) {
+        const w1 = round(pick(random, [0.55, 0.6, 0.65, 0.7]), 2);
+        const c1 = round(pick(random, [0.02, 0.03, 0.04]), 2);
+        const c2 = round(pick(random, [0.08, 0.1, 0.12, 0.15]), 2);
+        return { w1, c1, c2 };
+      },
+      solve(p) {
+        const w2 = round(1 - p.w1, 2);
+        const joint = round(w2 * p.c2, 4);       // P(B ∩ defectuosa)
+        const trap = round(w2 + p.c2, 4);        // suma en vez de multiplicar la rama
+        const options = pctOpts(4, 0, joint, 3, trap, [
+          round(p.c2, 4),
+          round(p.w1 * p.c1, 4),
+        ]);
+        return { answer: joint, w2, options };
+      },
+      check(p, v) { return [v.answer, (1 - p.w1) * p.c2]; },
+    },
 
     // --- Teorema de la probabilidad total (el denominador de Bayes) ---
     {
@@ -528,6 +549,32 @@
         return { answer: total, options };
       },
       check(p, v) { return [v.answer, p.pr * p.se + (1 - p.pr) * p.fp]; },
+    },
+    {
+      id: 'tp05', phase: 'bayes', category: 'probabilidad_total', difficulty: 2,
+      factor: 'denominador_incompleto', optionCount: 4, correct: 1, trap: 2,
+      params(random) {
+        const w1 = round(pick(random, [0.3, 0.4, 0.5]), 2);
+        const w2 = round(pick(random, [0.2, 0.3]), 2);
+        const c1 = round(pick(random, [0.01, 0.02, 0.03]), 2);
+        const c2 = round(pick(random, [0.04, 0.05, 0.06]), 2);
+        const c3 = round(pick(random, [0.08, 0.1, 0.12]), 2);
+        return { w1, w2, c1, c2, c3 };
+      },
+      solve(p) {
+        const w3 = round(1 - p.w1 - p.w2, 2);
+        const total = round(p.w1 * p.c1 + p.w2 * p.c2 + w3 * p.c3, 4);
+        const trap = round(p.w1 * p.c1, 4);      // se queda con una sola rama
+        // c3 como distractor (tomar la peor tasa como global) queda siempre
+        // ≥ 1,9 puntos por encima del total ponderado; la media sin ponderar
+        // podía caer pegada a la respuesta con pesos casi uniformes.
+        const options = pctOpts(4, 1, total, 2, trap, [
+          round(p.c3, 4),
+          round(w3 * p.c3, 4),
+        ]);
+        return { answer: total, w3, options };
+      },
+      check(p, v) { return [v.answer, p.w1 * p.c1 + p.w2 * p.c2 + (1 - p.w1 - p.w2) * p.c3]; },
     },
 
     // --- Fórmula de Bayes: P(H|E) ---
@@ -602,6 +649,29 @@
       },
       check(p, v) { return [v.answer, v.truePos / (v.truePos + v.falsePos)]; },
     },
+    {
+      id: 'bf05', phase: 'bayes', category: 'formula_bayes', difficulty: 2,
+      factor: 'invierte_condicional', optionCount: 4, correct: 2, trap: 1,
+      params(random) {
+        const w1 = round(pick(random, [0.3, 0.4, 0.5, 0.6]), 2);
+        const c1 = round(pick(random, [0.1, 0.15, 0.2]), 2);
+        const c2 = round(pick(random, [0.02, 0.04, 0.05]), 2);
+        return { w1, c1, c2 };
+      },
+      solve(p) {
+        const w2 = round(1 - p.w1, 2);
+        const num = round(p.w1 * p.c1, 4);
+        const total = round(p.w1 * p.c1 + w2 * p.c2, 4);
+        const post = round(num / total, 4);      // P(A | defectuosa)
+        const trap = round(p.c1, 4);             // invierte: responde P(defectuosa | A)
+        const options = pctOpts(4, 2, post, 1, trap, [
+          round(p.w1, 4),
+          round(num, 4),
+        ]);
+        return { answer: post, w2, num, total, options };
+      },
+      check(p, v) { return [v.answer, (p.w1 * p.c1) / (p.w1 * p.c1 + (1 - p.w1) * p.c2)]; },
+    },
 
     // --- Interpretación (algunos ítems conceptuales; opciones en i18n) ---
     {
@@ -656,6 +726,16 @@
         const post1 = V.bayesPosterior(p.pr, p.se, p.fp);
         return [v.answer, V.bayesPosterior(post1, p.se, p.fp)];
       },
+    },
+    {
+      id: 'in05', phase: 'bayes', category: 'interpretacion', difficulty: 1,
+      factor: 'olvida_base', optionCount: 4, correct: 1, trap: 0,
+      // Conceptual: el posterior depende de la probabilidad previa, no solo del test.
+      params(random) { return bayesScenario(random, 'low'); },
+      solve(p) {
+        return { post: round(V.bayesPosterior(p.pr, p.se, p.fp), 4), options: null };
+      },
+      check() { return null; },
     },
   ];
 

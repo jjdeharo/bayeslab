@@ -9,7 +9,7 @@
   const { PREREQUISITES, CATEGORIES, ERROR_FACTORS, PREREQ_TEMPLATES, BAYES_TEMPLATES, instantiate } = B;
 
   const PREREQ_MIN = 6;
-  const PREREQ_MAX = PREREQ_TEMPLATES.length;      // 12: sin repetición en diagnóstico
+  const PREREQ_MAX = PREREQ_TEMPLATES.length;      // sin repetición en diagnóstico
   const DIAG_MIN = 8;
   const DIAG_MAX = Math.min(14, BAYES_TEMPLATES.length);
   const PRACTICE_MIN_PER_CATEGORY = 2;

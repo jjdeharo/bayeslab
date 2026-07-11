@@ -33,7 +33,7 @@ npm run serve   # http://localhost:8000
 Los ítems se generan por **plantillas parametrizadas**: cada aparición usa datos distintos y la respuesta correcta se **deriva aplicando la regla**, no se transcribe.
 
 - 15 plantillas de prerrequisitos (3 por factor).
-- 16 plantillas de Bayes (4 categorías, cubriendo el rango de dificultades por categoría), con cuatro factores de error: invertir la condicional `P(H|E)`↔`P(E|H)`, olvidar la tasa base, denominador incompleto (olvidar los falsos positivos) y sumar ramas en vez de multiplicarlas.
+- 20 plantillas de Bayes (4 categorías × 5 dificultades, cobertura completa por categoría), con cuatro factores de error (5 plantillas por factor): invertir la condicional `P(H|E)`↔`P(E|H)`, olvidar la tasa base, denominador incompleto (olvidar los falsos positivos) y sumar ramas en vez de multiplicarlas.
 
 Los metadatos que alimentan el modelo (dificultad, número de opciones, factor y distractor) son fijos por plantilla, así que todas las variantes son equivalentes bajo el modelo y la validación Monte Carlo sigue siendo aplicable.
 
@@ -51,13 +51,13 @@ Ejecución reproducible con semilla `20260711`, 500 simulaciones por hipótesis:
 
 | Bloque | Exactitud equilibrada |
 |---|---|
-| Nivel global de Bayes (4 niveles) | **86,1 %** (por nivel: 88,2 / 80,4 / 81,8 / 93,8) |
-| Factores de error de Bayes (4) | **86,5 %** (85,6–88,1) |
-| Prerrequisitos (5) | **94,5 %** (92,8–95,7) |
+| Nivel global de Bayes (4 niveles) | **87,3 %** (por nivel: 88,6 / 83,4 / 83,4 / 93,8) |
+| Factores de error de Bayes (4) | **87,5 %** (86,3–88,6) |
+| Prerrequisitos (5) | **94,3 %** (93,5–95,2) |
 
 Longitud media del diagnóstico: ~11 preguntas. Ninguna hipótesis ni factor por debajo del umbral orientativo del 70 %.
 
-- `npm run verify:variants` comprueba 12 400 variantes (400 por plantilla): derivación numérica correcta, cuatro opciones distintas, índices válidos y textos presentes. La verificación numérica no valida la redacción: conviene leer una muestra de cada plantilla.
+- `npm run verify:variants` comprueba 14 000 variantes (400 por plantilla): derivación numérica correcta, cuatro opciones distintas, índices válidos y textos presentes. La verificación numérica no valida la redacción: conviene leer una muestra de cada plantilla.
 
 ## Archivos
 
