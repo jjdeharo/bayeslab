@@ -365,9 +365,14 @@
     const q = currentQuestion;
     byId('question-number').textContent = `${dict.exercise} ${state.answered + 1}`;
     const chip = byId('question-category');
-    if (state.mode === 'prereq') { chip.textContent = prereqMeta(q.factor).name; chip.hidden = false; }
-    else if (q.category) { chip.textContent = catMeta(q.category).name; chip.hidden = false; }
-    else chip.hidden = true;
+    // La categoría revela directamente la estrategia de resolución; solo se
+    // muestra durante la práctica, donde funciona como apoyo didáctico.
+    if (state.mode === 'practice' && q.category) {
+      chip.textContent = catMeta(q.category).name;
+      chip.hidden = false;
+    } else {
+      chip.hidden = true;
+    }
 
     byId('question-prompt').innerHTML = q.prompt;
     renderMath(byId('question-prompt'));
