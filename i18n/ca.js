@@ -281,6 +281,11 @@
         html: `
           <p>\\( P(A\\,|\\,B) \\) es llegeix «probabilitat de \\( A \\) <em>sabent que</em> ha passat \\( B \\)». Es calcula restringint-se als casos en què passa \\( B \\):</p>
           <p>\\( P(A\\,|\\,B) = \\dfrac{P(A \\cap B)}{P(B)} \\)</p>
+          <div class="theory-example">
+            <p><strong>Exemple amb nombres.</strong> En una classe, 12 dels 30 estudiants practiquen esport i 9 d'aquests 12 aproven Matemàtiques. Si triem algú que practica esport, el grup de referència ja no són els 30 estudiants, sinó només els 12 esportistes:</p>
+            <p>\\( P(\\text{aprova}|\\text{esport}) = \\dfrac{9}{12} = 0{,}75 = 75\\,\\% \\)</p>
+            <p>En canvi, \\(P(\\text{aprova i esport})=9/30=30\\,\\%\\). Dividir entre 30 respondria una altra pregunta.</p>
+          </div>
           <p><strong>L'ordre importa moltíssim.</strong> \\( P(A|B) \\) i \\( P(B|A) \\) solen ser molt diferents. «La probabilitat que plogui si està ennuvolat» no és «la probabilitat que estigui ennuvolat si plou».</p>
           <p>D'aquí surt la regla del producte: \\( P(A \\cap B) = P(B)\\cdot P(A|B) \\). Recórrer dos passos d'un arbre és multiplicar.</p>
         `,
@@ -291,6 +296,26 @@
           <p>Gairebé tot problema de Bayes es resol organitzant les dades. Dues eines:</p>
           <p><strong>Taula de contingència:</strong> creua dues característiques (per exemple, malalt/sa i test +/−). Cada casella és una freqüència; els marges són els totals.</p>
           <p><strong>Arbre de probabilitats:</strong> primer es ramifica per la causa (malalt/sa) i després pel resultat (test +/−). En cada branca es <em>multipliquen</em> les probabilitats dels dos passos.</p>
+          <div class="theory-example">
+            <p><strong>Exemple amb 100 persones.</strong> N'hi ha 10 de malaltes i 90 de sanes. El test dona positiu al 80 % de les malaltes i al 20 % de les sanes.</p>
+            <div class="table-scroll">
+              <table class="mini-table theory-table">
+                <caption>Taula de contingència (freqüències)</caption>
+                <thead><tr><th></th><th>Positiu</th><th>Negatiu</th><th>Total</th></tr></thead>
+                <tbody>
+                  <tr><th>Malalta</th><td>8</td><td>2</td><td>10</td></tr>
+                  <tr><th>Sana</th><td>18</td><td>72</td><td>90</td></tr>
+                  <tr><th>Total</th><td>26</td><td>74</td><td>100</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="probability-tree" role="img" aria-label="Arbre: malalta 0,10 porta a positiu 0,80 i negatiu 0,20; sana 0,90 porta a positiu 0,20 i negatiu 0,80">
+              <div class="tree-root">Persona</div>
+              <div class="tree-branch"><strong>Malalta · 0,10</strong><span>→ Positiu · 0,80 ⇒ \\(0{,}10\\cdot0{,}80=0{,}08\\)</span><span>→ Negatiu · 0,20 ⇒ \\(0{,}10\\cdot0{,}20=0{,}02\\)</span></div>
+              <div class="tree-branch"><strong>Sana · 0,90</strong><span>→ Positiu · 0,20 ⇒ \\(0{,}90\\cdot0{,}20=0{,}18\\)</span><span>→ Negatiu · 0,80 ⇒ \\(0{,}90\\cdot0{,}80=0{,}72\\)</span></div>
+            </div>
+            <p>La taula mostra quantitats; l'arbre, probabilitats. Tots dos contenen la mateixa informació: per exemple, la branca «malalta i positiu» és \\(8/100=0{,}08\\).</p>
+          </div>
           <p>Passar l'enunciat a una d'aquestes dues representacions converteix un problema confús en un compte ordenat. Amb freqüències naturals («de 1000 persones…») gairebé es resol sol.</p>
         `,
       },
@@ -301,6 +326,11 @@
           <p>\\( P(E) = P(H_1)\\,P(E|H_1) + P(H_2)\\,P(E|H_2) + \\dots \\)</p>
           <p>Amb dues causes (malalt / sa):</p>
           <p>\\( P(+) = P(\\text{malalt})\\,P(+|\\text{malalt}) + P(\\text{sa})\\,P(+|\\text{sa}) \\)</p>
+          <div class="theory-example">
+            <p><strong>Exemple.</strong> En el cas anterior, un positiu pot procedir d'una persona malalta o d'una de sana. Sumem les dues branques positives:</p>
+            <p>\\( P(+) = 0{,}10\\cdot0{,}80 + 0{,}90\\cdot0{,}20 = 0{,}08+0{,}18=0{,}26 \\)</p>
+            <p>Per tant, el test dona positiu al 26 % de les persones: 26 de cada 100, tal com mostra la columna «Positiu» de la taula.</p>
+          </div>
           <p>Aquest valor és exactament el <strong>denominador</strong> del teorema de Bayes. L'error més comú és oblidar la segona branca (els falsos positius dels sans).</p>
         `,
       },
@@ -309,9 +339,11 @@
         html: `
           <p>Bayes «gira» la condicional: de \\( P(E|H) \\) (el que sabem del test) a \\( P(H|E) \\) (el que volem saber del pacient):</p>
           <p>\\( P(H|E) = \\dfrac{P(H)\\,P(E|H)}{P(E)} = \\dfrac{P(H)\\,P(E|H)}{P(H)\\,P(E|H) + P(\\overline H)\\,P(E|\\overline H)} \\)</p>
-          <p><strong>Exemple.</strong> Malaltia en l'1 % de la població; test amb 90 % de sensibilitat i 8 % de falsos positius. Si dones positiu:</p>
-          <p>\\( P(\\text{malalt}|+) = \\dfrac{0{,}01 \\cdot 0{,}90}{0{,}01 \\cdot 0{,}90 + 0{,}99 \\cdot 0{,}08} = \\dfrac{0{,}009}{0{,}0882} \\approx 0{,}102 = 10{,}2\\,\\% \\)</p>
-          <p>Només un 10 %! Encara que el test sembli fiable, com que la malaltia és rara, la majoria dels positius són falsos. Aquest és el cor del teorema.</p>
+          <div class="theory-example">
+            <p><strong>Exemple.</strong> Reprenem la taula: hi ha 26 positius, però només 8 corresponen a persones malaltes. Bayes obté aquesta mateixa proporció fent servir les probabilitats de l'arbre:</p>
+            <p>\\( P(\\text{malalt}|+) = \\dfrac{0{,}10\\cdot0{,}80}{0{,}10\\cdot0{,}80+0{,}90\\cdot0{,}20} = \\dfrac{0{,}08}{0{,}26} = \\dfrac{8}{26} \\approx 0{,}308 \\)</p>
+            <p>Per tant, si el resultat és positiu, la probabilitat d'estar malalt és aproximadament el <strong>30,8 %</strong>, no el 80 %. El 80 % era \\(P(+|\\text{malalt})\\), la condicional en el sentit contrari.</p>
+          </div>
         `,
       },
       {

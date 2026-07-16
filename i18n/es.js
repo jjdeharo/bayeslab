@@ -283,6 +283,11 @@
         html: `
           <p>\\( P(A\\,|\\,B) \\) se lee «probabilidad de \\( A \\) <em>sabiendo que</em> ha ocurrido \\( B \\)». Se calcula restringiéndose a los casos en que ocurre \\( B \\):</p>
           <p>\\( P(A\\,|\\,B) = \\dfrac{P(A \\cap B)}{P(B)} \\)</p>
+          <div class="theory-example">
+            <p><strong>Ejemplo con números.</strong> En una clase, 12 de los 30 estudiantes practican deporte y 9 de esos 12 aprueban Matemáticas. Si elegimos a alguien que practica deporte, el grupo de referencia ya no son los 30 estudiantes, sino solo los 12 deportistas:</p>
+            <p>\\( P(\\text{aprueba}|\\text{deporte}) = \\dfrac{9}{12} = 0{,}75 = 75\\,\\% \\)</p>
+            <p>En cambio, \\(P(\\text{aprueba y deporte})=9/30=30\\,\\%\\). Dividir entre 30 respondería a otra pregunta.</p>
+          </div>
           <p><strong>El orden importa muchísimo.</strong> \\( P(A|B) \\) y \\( P(B|A) \\) suelen ser muy distintas. «La probabilidad de que llueva si está nublado» no es «la probabilidad de que esté nublado si llueve».</p>
           <p>De aquí sale la regla del producto: \\( P(A \\cap B) = P(B)\\cdot P(A|B) \\). Recorrer dos pasos de un árbol es multiplicar.</p>
         `,
@@ -293,6 +298,26 @@
           <p>Casi todo problema de Bayes se resuelve organizando los datos. Dos herramientas:</p>
           <p><strong>Tabla de contingencia:</strong> cruza dos características (por ejemplo, enfermo/sano y test +/−). Cada casilla es una frecuencia; los márgenes son los totales.</p>
           <p><strong>Árbol de probabilidades:</strong> primero se ramifica por la causa (enfermo/sano) y luego por el resultado (test +/−). En cada rama se <em>multiplican</em> las probabilidades de los dos pasos.</p>
+          <div class="theory-example">
+            <p><strong>Ejemplo con 100 personas.</strong> Hay 10 enfermas y 90 sanas. El test da positivo al 80 % de las enfermas y al 20 % de las sanas.</p>
+            <div class="table-scroll">
+              <table class="mini-table theory-table">
+                <caption>Tabla de contingencia (frecuencias)</caption>
+                <thead><tr><th></th><th>Positivo</th><th>Negativo</th><th>Total</th></tr></thead>
+                <tbody>
+                  <tr><th>Enferma</th><td>8</td><td>2</td><td>10</td></tr>
+                  <tr><th>Sana</th><td>18</td><td>72</td><td>90</td></tr>
+                  <tr><th>Total</th><td>26</td><td>74</td><td>100</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="probability-tree" role="img" aria-label="Árbol: enferma 0,10 conduce a positivo 0,80 y negativo 0,20; sana 0,90 conduce a positivo 0,20 y negativo 0,80">
+              <div class="tree-root">Persona</div>
+              <div class="tree-branch"><strong>Enferma · 0,10</strong><span>→ Positivo · 0,80 ⇒ \\(0{,}10\\cdot0{,}80=0{,}08\\)</span><span>→ Negativo · 0,20 ⇒ \\(0{,}10\\cdot0{,}20=0{,}02\\)</span></div>
+              <div class="tree-branch"><strong>Sana · 0,90</strong><span>→ Positivo · 0,20 ⇒ \\(0{,}90\\cdot0{,}20=0{,}18\\)</span><span>→ Negativo · 0,80 ⇒ \\(0{,}90\\cdot0{,}80=0{,}72\\)</span></div>
+            </div>
+            <p>La tabla muestra cantidades; el árbol, probabilidades. Ambos contienen la misma información: por ejemplo, la rama «enferma y positivo» es \\(8/100=0{,}08\\).</p>
+          </div>
           <p>Pasar el enunciado a una de estas dos representaciones convierte un problema confuso en una cuenta ordenada. Con frecuencias naturales («de 1000 personas…») casi se resuelve solo.</p>
         `,
       },
@@ -303,6 +328,11 @@
           <p>\\( P(E) = P(H_1)\\,P(E|H_1) + P(H_2)\\,P(E|H_2) + \\dots \\)</p>
           <p>Con dos causas (enfermo / sano):</p>
           <p>\\( P(+) = P(\\text{enf})\\,P(+|\\text{enf}) + P(\\text{sano})\\,P(+|\\text{sano}) \\)</p>
+          <div class="theory-example">
+            <p><strong>Ejemplo.</strong> En el caso anterior, un positivo puede proceder de una persona enferma o de una sana. Sumamos las dos ramas positivas:</p>
+            <p>\\( P(+) = 0{,}10\\cdot0{,}80 + 0{,}90\\cdot0{,}20 = 0{,}08+0{,}18=0{,}26 \\)</p>
+            <p>Por tanto, el test da positivo al 26 % de las personas: 26 de cada 100, tal como muestra la columna «Positivo» de la tabla.</p>
+          </div>
           <p>Este valor es exactamente el <strong>denominador</strong> del teorema de Bayes. El error más común es olvidar la segunda rama (los falsos positivos de los sanos).</p>
         `,
       },
@@ -311,9 +341,11 @@
         html: `
           <p>Bayes «da la vuelta» a la condicional: de \\( P(E|H) \\) (lo que sabemos del test) a \\( P(H|E) \\) (lo que queremos saber del paciente):</p>
           <p>\\( P(H|E) = \\dfrac{P(H)\\,P(E|H)}{P(E)} = \\dfrac{P(H)\\,P(E|H)}{P(H)\\,P(E|H) + P(\\overline H)\\,P(E|\\overline H)} \\)</p>
-          <p><strong>Ejemplo.</strong> Enfermedad en el 1 % de la población; test con 90 % de sensibilidad y 8 % de falsos positivos. Si das positivo:</p>
-          <p>\\( P(\\text{enf}|+) = \\dfrac{0{,}01 \\cdot 0{,}90}{0{,}01 \\cdot 0{,}90 + 0{,}99 \\cdot 0{,}08} = \\dfrac{0{,}009}{0{,}0882} \\approx 0{,}102 = 10{,}2\\,\\% \\)</p>
-          <p>¡Solo un 10 %! Aunque el test parezca fiable, como la enfermedad es rara, la mayoría de los positivos son falsos. Ese es el corazón del teorema.</p>
+          <div class="theory-example">
+            <p><strong>Ejemplo.</strong> Retomamos la tabla: hay 26 positivos, pero solo 8 corresponden a personas enfermas. Bayes obtiene esa misma proporción usando las probabilidades del árbol:</p>
+            <p>\\( P(\\text{enf}|+) = \\dfrac{0{,}10\\cdot0{,}80}{0{,}10\\cdot0{,}80+0{,}90\\cdot0{,}20} = \\dfrac{0{,}08}{0{,}26} = \\dfrac{8}{26} \\approx 0{,}308 \\)</p>
+            <p>Por tanto, si el resultado es positivo, la probabilidad de estar enfermo es aproximadamente el <strong>30,8 %</strong>, no el 80 %. El 80 % era \\(P(+|\\text{enf})\\), la condicional en el sentido contrario.</p>
+          </div>
         `,
       },
       {
