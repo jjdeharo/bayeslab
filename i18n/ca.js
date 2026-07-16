@@ -46,6 +46,8 @@
       skipLink: 'Vés al contingut',
       langLabel: 'Idioma',
       backHome: "Torna a l'inici",
+      footerContent: 'Contingut',
+      footerCode: 'Codi',
       footerMethod: 'Metodologia: recursos adaptatius bayesians',
 
       homeLead: 'Quatre camins que es connecten entre si: repassa la teoria, comprova si tens la base necessària, mesura el teu nivell actual del teorema de Bayes i practica just allò que més et convé.',

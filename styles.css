@@ -1073,6 +1073,10 @@ noscript {
   border-top: 1px solid var(--line);
   text-align: center;
   font-size: 0.85rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.45rem;
 }
 .site-footer a { color: var(--ink-soft); }
 

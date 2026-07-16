@@ -46,6 +46,8 @@
       skipLink: 'Saltar al contenido',
       langLabel: 'Idioma',
       backHome: 'Volver al inicio',
+      footerContent: 'Contenido',
+      footerCode: 'Código',
       footerMethod: 'Metodología: recursos adaptativos bayesianos',
 
       homeLead: 'Cuatro caminos que se conectan entre sí: repasa la teoría, comprueba si tienes la base necesaria, mide tu nivel actual del teorema de Bayes y practica justo lo que más te conviene.',
