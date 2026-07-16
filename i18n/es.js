@@ -441,7 +441,7 @@
         explanation: `\\( P(\\text{instrumento}\\mid\\text{idiomas}) = \\dfrac{${p.ab}}{${p.nb}} = ${V.num(v.answer)} \\). Dividir entre el total (${p.total}) daría la probabilidad conjunta, no la condicionada.`,
       }),
       pt03p: (p, v, V) => ({
-        prompt: `Una caja A (proporción \\( ${V.num(p.w1)} \\)) da premio con probabilidad \\( ${V.num(p.c1)} \\); la caja B (el resto) con \\( ${V.num(p.c2)} \\). Eliges caja al azar y sacas una bola. ¿Cuál es \\( P(\\text{premio}) \\)?`,
+        prompt: `Eliges la caja A con probabilidad \\( ${V.num(p.w1)} \\) y la caja B con la probabilidad restante. La caja A da premio con probabilidad \\( ${V.num(p.c1)} \\) y la B con \\( ${V.num(p.c2)} \\). Después sacas una bola. ¿Cuál es \\( P(\\text{premio}) \\)?`,
         hint: 'Probabilidad total: suma cada rama (caja × premio de esa caja).',
         explanation: `\\( P(\\text{premio}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\). No se suman ${V.pct(p.c1)} % + ${V.pct(p.c2)} % sin ponderar.`,
       }),
@@ -489,14 +489,14 @@
         explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Sumar ${V.pct(p.se)} % + ${V.pct(p.fp)} % (sin ponderar) no tiene sentido.`,
       }),
       tp03: (p, v, V) => ({
-        prompt: `Una urna A (proporción \\( ${V.num(p.w1)} \\)) da premio con probabilidad \\( ${V.num(p.c1)} \\); la urna B (el resto) con \\( ${V.num(p.c2)} \\). Eliges urna al azar y luego bola. ¿Cuál es \\( P(\\text{premio}) \\)?`,
+        prompt: `Eliges la urna A con probabilidad \\( ${V.num(p.w1)} \\) y la urna B con la probabilidad restante. La urna A da premio con probabilidad \\( ${V.num(p.c1)} \\) y la B con \\( ${V.num(p.c2)} \\). Después sacas una bola. ¿Cuál es \\( P(\\text{premio}) \\)?`,
         hint: 'Probabilidad total: suma cada rama (urna × premio de esa urna).',
         explanation: `\\( P(\\text{premio}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\).`,
       }),
       tp04: (p, v, V) => ({
         prompt: `${disease(p, V)}<br>Con una enfermedad tan rara, calcula la probabilidad total de positivo \\( P(+) \\) (fíjate en cuánto pesa la rama de los sanos).`,
         hint: 'La rama de los sanos, aunque cada uno falle poco, es enorme porque casi todos están sanos.',
-        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Los falsos positivos dominan porque hay muchísimos sanos.`,
+        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). La rama de los sanos puede aportar muchos falsos positivos porque hay muchísimas más personas sanas que enfermas.`,
       }),
       tp05: (p, v, V) => ({
         prompt: `Una tienda recibe artículos de tres proveedores: el <strong>${V.pct(p.w1)} %</strong> del primero, el <strong>${V.pct(p.w2)} %</strong> del segundo y el resto del tercero. Presentan defectos el <strong>${V.pct(p.c1)} %</strong>, el <strong>${V.pct(p.c2)} %</strong> y el <strong>${V.pct(p.c3)} %</strong> de sus artículos, respectivamente. ¿Cuál es la probabilidad de que un artículo elegido al azar sea <strong>defectuoso</strong>?`,
@@ -538,10 +538,10 @@
           `Casi seguro que está enferma, porque el test acierta el ${V.pct(p.se)} %.`,
           'Todavía es bastante probable que sea un falso positivo, porque la enfermedad es muy rara.',
           'Es imposible decir nada sin repetir el test.',
-          'La probabilidad de estar enferma es exactamente del 50 %.',
+          'La probabilidad de estar enferma coincide exactamente con la sensibilidad del test.',
         ],
         hint: 'Piensa en cuánta gente sana hay comparada con la enferma.',
-        explanation: 'Como la enfermedad es rara, hay muchísimos más sanos; sus falsos positivos superan con creces a los verdaderos positivos, así que un positivo aislado deja la probabilidad todavía baja.',
+        explanation: 'Como la enfermedad es rara, hay muchísimos más sanos y sus falsos positivos pueden tener mucho peso. Por eso un positivo aislado no permite identificar la probabilidad de estar enfermo con la sensibilidad del test.',
       }),
       in02: (p, v, V) => ({
         prompt: `Un test tiene una sensibilidad del <strong>${V.pct(p.se)} %</strong>: \\( P(+|\\text{enf}) = ${V.pct(p.se)}\\,\\% \\). ¿Qué significa exactamente?`,

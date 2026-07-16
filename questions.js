@@ -41,21 +41,23 @@
   const pctStr = (x) => `${V.pct(x)} %`;      // "3,2 %"
   const countStr = (x) => String(x);
 
-  // Garantiza que las probabilidades sean distintas a la resolución de pantalla
-  // (0,1 %) empujando los duplicados a un bucket libre, sin mover nunca la correcta.
+  // Garantiza que las probabilidades sean distintas tal como se muestran
+  // finalmente (0,1 %), sin mover nunca la correcta.
   function distinctProbs(values, keepIdx) {
     const out = values.slice();
     const used = new Set();
     const order = [keepIdx].concat(out.map((_, i) => i).filter((i) => i !== keepIdx));
     order.forEach((i) => {
-      let x = round(Math.min(0.999, Math.max(0.001, out[i])), 4);
+      const base = round(Math.min(0.999, Math.max(0.001, out[i])), 4);
+      let x = base;
       let step = 0;
-      while (used.has(Math.round(x * 1000))) {
+      while (used.has(pctStr(x))) {
         step += 1;
-        const delta = (step % 2 ? step : -step) * 0.011;
-        x = round(Math.min(0.999, Math.max(0.001, out[i] + delta)), 4);
+        const magnitude = Math.ceil(step / 2) * 0.011;
+        const delta = (step % 2 ? 1 : -1) * magnitude;
+        x = round(Math.min(0.999, Math.max(0.001, base + delta)), 4);
       }
-      used.add(Math.round(x * 1000));
+      used.add(pctStr(x));
       out[i] = x;
     });
     return out;
@@ -630,15 +632,20 @@
       factor: 'olvida_base', optionCount: 4, correct: 3, trap: 0,
       params(random) {
         // Versión con frecuencias naturales (más accesible).
-        const total = pick(random, [1000, 2000, 500]);
-        const ill = pick(random, [10, 20, 40, 50]);
-        const se = pick(random, [0.9, 0.95, 0.8]);
-        const fp = pick(random, [0.05, 0.1, 0.08]);
+        // Se eligen combinaciones que producen cantidades enteras: no tendría
+        // sentido redondear personas antes de aplicar el teorema de Bayes.
+        let total; let ill; let se; let fp;
+        do {
+          total = pick(random, [1000, 2000, 500]);
+          ill = pick(random, [10, 20, 40, 50]);
+          se = pick(random, [0.9, 0.95, 0.8]);
+          fp = pick(random, [0.05, 0.1, 0.08]);
+        } while (!Number.isInteger(ill * se) || !Number.isInteger((total - ill) * fp));
         return { total, ill, se, fp };
       },
       solve(p) {
-        const truePos = Math.round(p.ill * p.se);
-        const falsePos = Math.round((p.total - p.ill) * p.fp);
+        const truePos = p.ill * p.se;
+        const falsePos = (p.total - p.ill) * p.fp;
         const post = round(truePos / (truePos + falsePos), 4);
         const trap = round(p.se, 4);
         const options = pctOpts(4, 3, post, 0, trap, [
@@ -647,7 +654,9 @@
         ]);
         return { answer: post, truePos, falsePos, options };
       },
-      check(p, v) { return [v.answer, v.truePos / (v.truePos + v.falsePos)]; },
+      check(p, v) {
+        return [v.answer, (p.ill * p.se) / (p.ill * p.se + (p.total - p.ill) * p.fp)];
+      },
     },
     {
       id: 'bf05', phase: 'bayes', category: 'formula_bayes', difficulty: 2,

@@ -438,7 +438,7 @@
         explanation: `\\( P(\\text{instrument}\\mid\\text{idiomes}) = \\dfrac{${p.ab}}{${p.nb}} = ${V.num(v.answer)} \\). Dividir entre el total (${p.total}) donaria la probabilitat conjunta, no la condicionada.`,
       }),
       pt03p: (p, v, V) => ({
-        prompt: `Una caixa A (proporció \\( ${V.num(p.w1)} \\)) dona premi amb probabilitat \\( ${V.num(p.c1)} \\); la caixa B (la resta) amb \\( ${V.num(p.c2)} \\). Tries caixa a l'atzar i treus una bola. Quina és \\( P(\\text{premi}) \\)?`,
+        prompt: `Tries la caixa A amb probabilitat \\( ${V.num(p.w1)} \\) i la caixa B amb la probabilitat restant. La caixa A dona premi amb probabilitat \\( ${V.num(p.c1)} \\) i la B amb \\( ${V.num(p.c2)} \\). Després treus una bola. Quina és \\( P(\\text{premi}) \\)?`,
         hint: 'Probabilitat total: suma cada branca (caixa × premi d\'aquesta caixa).',
         explanation: `\\( P(\\text{premi}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\). No se sumen ${V.pct(p.c1)} % + ${V.pct(p.c2)} % sense ponderar.`,
       }),
@@ -486,14 +486,14 @@
         explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Sumar ${V.pct(p.se)} % + ${V.pct(p.fp)} % (sense ponderar) no té sentit.`,
       }),
       tp03: (p, v, V) => ({
-        prompt: `Una urna A (proporció \\( ${V.num(p.w1)} \\)) dona premi amb probabilitat \\( ${V.num(p.c1)} \\); la urna B (la resta) amb \\( ${V.num(p.c2)} \\). Tries urna a l'atzar i després bola. Quina és \\( P(\\text{premi}) \\)?`,
+        prompt: `Tries l'urna A amb probabilitat \\( ${V.num(p.w1)} \\) i l'urna B amb la probabilitat restant. L'urna A dona premi amb probabilitat \\( ${V.num(p.c1)} \\) i la B amb \\( ${V.num(p.c2)} \\). Després treus una bola. Quina és \\( P(\\text{premi}) \\)?`,
         hint: 'Probabilitat total: suma cada branca (urna × premi d\'aquesta urna).',
         explanation: `\\( P(\\text{premi}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\).`,
       }),
       tp04: (p, v, V) => ({
         prompt: `${disease(p, V)}<br>Amb una malaltia tan rara, calcula la probabilitat total de positiu \\( P(+) \\) (fixa't en quant pesa la branca dels sans).`,
         hint: 'La branca dels sans, encara que cadascun falli poc, és enorme perquè gairebé tots estan sans.',
-        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Els falsos positius dominen perquè hi ha moltíssims sans.`,
+        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). La branca dels sans pot aportar molts falsos positius perquè hi ha moltíssimes més persones sanes que malaltes.`,
       }),
       tp05: (p, v, V) => ({
         prompt: `Una botiga rep articles de tres proveïdors: el <strong>${V.pct(p.w1)} %</strong> del primer, el <strong>${V.pct(p.w2)} %</strong> del segon i la resta del tercer. Presenten defectes el <strong>${V.pct(p.c1)} %</strong>, el <strong>${V.pct(p.c2)} %</strong> i el <strong>${V.pct(p.c3)} %</strong> dels seus articles, respectivament. Quina és la probabilitat que un article triat a l'atzar sigui <strong>defectuós</strong>?`,
@@ -535,10 +535,10 @@
           `Gairebé segur que està malalta, perquè el test encerta el ${V.pct(p.se)} %.`,
           'Encara és força probable que sigui un fals positiu, perquè la malaltia és molt rara.',
           'És impossible dir res sense repetir el test.',
-          "La probabilitat d'estar malalta és exactament del 50 %.",
+          'La probabilitat d’estar malalta coincideix exactament amb la sensibilitat del test.',
         ],
         hint: 'Pensa en quanta gent sana hi ha comparada amb la malalta.',
-        explanation: 'Com que la malaltia és rara, hi ha moltíssims més sans; els seus falsos positius superen de bon tros els veritables positius, així que un positiu aïllat deixa la probabilitat encara baixa.',
+        explanation: 'Com que la malaltia és rara, hi ha moltíssims més sans i els seus falsos positius poden tenir molt de pes. Per això un positiu aïllat no permet identificar la probabilitat d’estar malalt amb la sensibilitat del test.',
       }),
       in02: (p, v, V) => ({
         prompt: `Un test té una sensibilitat del <strong>${V.pct(p.se)} %</strong>: \\( P(+|\\text{malalt}) = ${V.pct(p.se)}\\,\\% \\). Què significa exactament?`,
