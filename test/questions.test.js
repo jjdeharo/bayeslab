@@ -75,3 +75,28 @@ test('las urnas con selección ponderada no se describen como equiprobables', ()
     assert.doesNotMatch(ca.bank[id](params, solved, V).prompt, /a l'atzar/);
   });
 });
+
+test('el banco de Bayes ofrece contextos variados en ambos idiomas', () => {
+  const checks = [
+    [es, /enfermedad|enferm[oa]/i, [
+      /llueve/i, /correo no deseado/i, /intrusión/i, /fraud/i,
+      /sustancia prohibida/i, /especie protegida/i,
+    ]],
+    [ca, /malaltia|malalt/i, [
+      /plou/i, /correu brossa/i, /intrusió/i, /frau|fraud/i,
+      /substància prohibida/i, /espècie protegida/i,
+    ]],
+  ];
+
+  checks.forEach(([pack, medicalPattern, contextPatterns], packIndex) => {
+    const random = E.seededRandom(20260720 + packIndex);
+    const prompts = bank.BAYES_TEMPLATES.map((item) => (
+      bank.instantiate(item, pack.bank, random).prompt
+    ));
+    const medicalCount = prompts.filter((prompt) => medicalPattern.test(prompt)).length;
+    const combined = prompts.join(' ');
+
+    assert.ok(medicalCount <= 6, pack.code + ': ' + medicalCount + ' contextos médicos');
+    contextPatterns.forEach((pattern) => assert.match(combined, pattern, pack.code));
+  });
+});

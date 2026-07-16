@@ -13,6 +13,26 @@
       + `y da positivo en el <strong>${V.pct(p.fp)} %</strong> de las personas sanas (falsos positivos).`;
   }
 
+  function weather(p, V) {
+    return `Llueve el <strong>${V.pct(p.pr)} %</strong> de los días. La predicción anuncia lluvia en el <strong>${V.pct(p.se)} %</strong> de los días lluviosos y también en el <strong>${V.pct(p.fp)} %</strong> de los días sin lluvia.`;
+  }
+
+  function spam(p, V) {
+    return `El <strong>${V.pct(p.pr)} %</strong> de los mensajes es correo no deseado. El filtro marca el <strong>${V.pct(p.se)} %</strong> del correo no deseado y también el <strong>${V.pct(p.fp)} %</strong> de los mensajes legítimos.`;
+  }
+
+  function alarm(p, V) {
+    return `Hay una intrusión en el <strong>${V.pct(p.pr)} %</strong> de las noches. La alarma se activa en el <strong>${V.pct(p.se)} %</strong> de las noches con intrusión y en el <strong>${V.pct(p.fp)} %</strong> de las noches sin intrusión.`;
+  }
+
+  function fraud(p, V) {
+    return `El <strong>${V.pct(p.pr)} %</strong> de las operaciones es fraudulento. El sistema señala el <strong>${V.pct(p.se)} %</strong> de los fraudes y también el <strong>${V.pct(p.fp)} %</strong> de las operaciones legítimas.`;
+  }
+
+  function classifier(p, V) {
+    return `Una especie protegida aparece en el <strong>${V.pct(p.pr)} %</strong> de las imágenes de una cámara. Una IA la identifica en el <strong>${V.pct(p.se)} %</strong> de las imágenes donde aparece y también señala erróneamente el <strong>${V.pct(p.fp)} %</strong> de las imágenes donde no aparece.`;
+  }
+
   return {
     code: 'es',
     name: 'Español',
@@ -453,9 +473,9 @@
         explanation: `\\( P(\\text{enf} \\cap +) = P(\\text{enf})\\cdot P(+|\\text{enf}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} = ${V.num(v.answer)} \\). Recorrer una rama es multiplicar, no sumar.`,
       }),
       rp02: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>¿Qué proporción de la población está <strong>enferma pero da negativo</strong> (un falso negativo)?`,
-        hint: 'Rama: enfermo y luego negativo. P(negativo | enfermo) es el complementario de la sensibilidad.',
-        explanation: `\\( P(\\text{enf} \\cap -) = ${V.numTex(p.pr)}\\cdot(1-${V.numTex(p.se)}) = ${V.numTex(p.pr)}\\cdot${V.numTex(1 - p.se)} = ${V.num(v.answer)} \\).`,
+        prompt: `${weather(p, V)}<br>¿Qué proporción de los días <strong>llueve pero la predicción no anuncia lluvia</strong>?`,
+        hint: 'Rama: primero día lluvioso y después predicción sin lluvia. La segunda probabilidad es el complementario.',
+        explanation: `\\( P(\\text{lluvia} \\cap \\text{no anuncia}) = ${V.numTex(p.pr)}\\cdot(1-${V.numTex(p.se)}) = ${V.numTex(p.pr)}\\cdot${V.numTex(1 - p.se)} = ${V.num(v.answer)} \\).`,
       }),
       rp03: (p, v, V) => ({
         prompt: `Una tabla recoge ${p.total} personas según tengan la condición <strong>H</strong> y según el resultado <strong>E</strong>:
@@ -467,9 +487,9 @@
         explanation: `Con E hay \\( ${p.he}+${p.nhe}=${v.ne} \\), y de ellas \\( ${p.he} \\) tienen H: \\( P(H|E) = \\dfrac{${p.he}}{${v.ne}} = ${V.num(v.answer)} \\). Dividir por la fila H (${v.nh}) daría \\( P(E|H) \\).`,
       }),
       rp04: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>¿Qué proporción de la población está <strong>sana pero da positivo</strong> (un falso positivo)?`,
-        hint: 'Rama de los sanos: P(sano) por P(positivo | sano). P(sano) = 1 − P(enfermo).',
-        explanation: `\\( P(\\text{sano} \\cap +) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
+        prompt: `${spam(p, V)}<br>¿Qué proporción de todos los mensajes es <strong>legítima pero acaba marcada como correo no deseado</strong>?`,
+        hint: 'Rama de los mensajes legítimos: P(legítimo) por P(marcado | legítimo).',
+        explanation: `\\( P(\\text{legítimo} \\cap \\text{marcado}) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
       }),
       rp05: (p, v, V) => ({
         prompt: `En un taller, la máquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de las piezas y la máquina B el resto. Salen defectuosas el <strong>${V.pct(p.c1)} %</strong> de las piezas de A y el <strong>${V.pct(p.c2)} %</strong> de las de B. Elegida una pieza al azar, ¿cuál es la probabilidad de que sea <strong>de B y defectuosa</strong>?`,
@@ -479,9 +499,9 @@
 
       // --- Bayes: probabilidad total ---
       tp01: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>¿Cuál es la probabilidad de que una persona cualquiera <strong>dé positivo</strong>, \\( P(+) \\)?`,
-        hint: 'Suma las dos ramas que llevan a positivo: la de los enfermos y la de los sanos.',
-        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). No basta con la rama de los enfermos: los sanos también dan positivos.`,
+        prompt: `${alarm(p, V)}<br>¿Cuál es la probabilidad total de que la alarma <strong>se active una noche cualquiera</strong>?`,
+        hint: 'Suma las dos ramas que activan la alarma: con intrusión y sin intrusión.',
+        explanation: `\\( P(\\text{alarma}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Hay que incluir tanto las alarmas verdaderas como las falsas.`,
       }),
       tp02: (p, v, V) => ({
         prompt: `${disease(p, V)}<br>Calcula \\( P(+) \\), la probabilidad total de dar positivo.`,
@@ -494,9 +514,9 @@
         explanation: `\\( P(\\text{premio}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\).`,
       }),
       tp04: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Con una enfermedad tan rara, calcula la probabilidad total de positivo \\( P(+) \\) (fíjate en cuánto pesa la rama de los sanos).`,
-        hint: 'La rama de los sanos, aunque cada uno falle poco, es enorme porque casi todos están sanos.',
-        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). La rama de los sanos puede aportar muchos falsos positivos porque hay muchísimas más personas sanas que enfermas.`,
+        prompt: `${fraud(p, V)}<br>Calcula la probabilidad total de que una operación sea <strong>señalada por el sistema</strong>.`,
+        hint: 'Suma las operaciones fraudulentas señaladas y las legítimas señaladas por error.',
+        explanation: `\\( P(\\text{señalada}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Las operaciones legítimas pueden aportar muchas alertas porque son mucho más numerosas.`,
       }),
       tp05: (p, v, V) => ({
         prompt: `Una tienda recibe artículos de tres proveedores: el <strong>${V.pct(p.w1)} %</strong> del primero, el <strong>${V.pct(p.w2)} %</strong> del segundo y el resto del tercero. Presentan defectos el <strong>${V.pct(p.c1)} %</strong>, el <strong>${V.pct(p.c2)} %</strong> y el <strong>${V.pct(p.c3)} %</strong> de sus artículos, respectivamente. ¿Cuál es la probabilidad de que un artículo elegido al azar sea <strong>defectuoso</strong>?`,
@@ -511,19 +531,19 @@
         explanation: `\\( P(\\text{enf}|+) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)}} = ${V.num(v.answer)} \\). La sensibilidad (${V.pct(p.se)} %) no es la respuesta.`,
       }),
       bf02: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Calcula \\( P(\\text{enf}|+) \\) con la fórmula de Bayes.`,
-        hint: 'El denominador es P(+) completo, incluyendo los falsos positivos de los sanos.',
-        explanation: `\\( P(\\text{enf}|+) = \\dfrac{${V.numTex(v.num)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\). Si el denominador fuera solo el numerador, saldría el 100 %: falta la rama de los sanos.`,
+        prompt: `${spam(p, V)}<br>Si un mensaje ha sido marcado, calcula \\( P(\\text{correo no deseado}|\\text{marcado}) \\) con Bayes.`,
+        hint: 'El denominador incluye todos los mensajes marcados: correo no deseado y mensajes legítimos.',
+        explanation: `\\( P(\\text{no deseado}|\\text{marcado}) = \\dfrac{${V.numTex(v.num)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\). Usar solo el numerador olvidaría los mensajes legítimos marcados por error.`,
       }),
       bf03: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>¿Cuál es \\( P(\\text{enf}|+) \\)? Distínguela bien de \\( P(+|\\text{enf}) \\).`,
-        hint: 'Te piden P(enfermo | positivo), no P(positivo | enfermo). No son lo mismo.',
-        explanation: `\\( P(\\text{enf}|+) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\), muy distinta de \\( P(+|\\text{enf}) = ${V.pct(p.se)}\\,\\% \\).`,
+        prompt: `${weather(p, V)}<br>Si la predicción anuncia lluvia, ¿cuál es \\( P(\\text{lluvia}|\\text{anuncia lluvia}) \\)?`,
+        hint: 'Te piden la probabilidad de lluvia dada la predicción, no la probabilidad de que la predicción acierte cuando llueve.',
+        explanation: `\\( P(\\text{lluvia}|\\text{anuncia}) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\), distinta de \\( P(\\text{anuncia}|\\text{lluvia}) = ${V.pct(p.se)}\\,\\% \\).`,
       }),
       bf04: (p, v, V) => ({
-        prompt: `En una ciudad de <strong>${p.total}</strong> habitantes, <strong>${p.ill}</strong> tienen la enfermedad. El test detecta al <strong>${V.pct(p.se)} %</strong> de los enfermos y da positivo en el <strong>${V.pct(p.fp)} %</strong> de los sanos. Si alguien da positivo, ¿cuál es la probabilidad de que esté enfermo?`,
-        hint: 'Cuenta positivos: enfermos que aciertan y sanos que fallan. Enfermo entre el total de positivos.',
-        explanation: `Positivos ciertos: \\( ${v.truePos} \\); falsos positivos: \\( ${v.falsePos} \\). \\( P(\\text{enf}|+) = \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
+        prompt: `En una competición participan <strong>${p.total}</strong> deportistas y <strong>${p.ill}</strong> han usado una sustancia prohibida. El control detecta al <strong>${V.pct(p.se)} %</strong> de quienes la han usado y da positivo en el <strong>${V.pct(p.fp)} %</strong> de quienes no la han usado. Si un control da positivo, ¿cuál es la probabilidad de que el deportista haya usado la sustancia?`,
+        hint: 'Cuenta positivos verdaderos y positivos de deportistas limpios. Después divide los verdaderos entre todos los positivos.',
+        explanation: `Positivos verdaderos: \\( ${v.truePos} \\); positivos de deportistas limpios: \\( ${v.falsePos} \\). La probabilidad pedida es \\( \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
       }),
       bf05: (p, v, V) => ({
         prompt: `La máquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de las piezas y la B el resto. Salen defectuosas el <strong>${V.pct(p.c1)} %</strong> de las piezas de A y el <strong>${V.pct(p.c2)} %</strong> de las de B. Si una pieza elegida al azar <strong>resulta defectuosa</strong>, ¿cuál es la probabilidad de que la haya fabricado <strong>A</strong>?`,
@@ -555,9 +575,9 @@
         explanation: `\\( P(+|\\text{enf}) \\) parte de los enfermos y mide cuántos dan positivo. Decir que «el ${V.pct(p.se)} % de los positivos están enfermos» es \\( P(\\text{enf}|+) \\): la condicional invertida.`,
       }),
       in03: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Pese a que el test es fiable, ¿cuál es realmente \\( P(\\text{enf}|+) \\) tras un positivo?`,
-        hint: 'Aplica Bayes: combina la probabilidad previa con la fiabilidad del test.',
-        explanation: `\\( P(\\text{enf}|+) = ${V.num(v.answer)} \\), lejos del ${V.pct(p.se)} % de sensibilidad. La probabilidad previa baja arrastra el resultado hacia abajo.`,
+        prompt: `${classifier(p, V)}<br>Si la IA señala una imagen, ¿cuál es realmente \\( P(\\text{especie presente}|\\text{señalada}) \\)?`,
+        hint: 'Aplica Bayes: combina la frecuencia previa de la especie con el comportamiento de la IA.',
+        explanation: `\\( P(\\text{especie}|\\text{señalada}) = ${V.num(v.answer)} \\), distinta del ${V.pct(p.se)} % de detección. La baja frecuencia inicial de la especie influye mucho en el resultado.`,
       }),
       in04: (p, v, V) => ({
         prompt: `${disease(p, V)}<br>Tras un primer positivo, \\( P(\\text{enf}) \\) sube a \\( ${V.num(v.post1)} \\). Repites un test independiente y <strong>vuelve a dar positivo</strong>. ¿Cuál es ahora la probabilidad de estar enfermo?`,
@@ -565,15 +585,15 @@
         explanation: `Con prior \\( ${V.num(v.post1)} \\): \\( P(\\text{enf}|++) = ${V.num(v.answer)} \\). Dos evidencias independientes se acumulan, por eso ahora sí sube mucho.`,
       }),
       in05: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Con estos datos, \\( P(\\text{enf}|+) \\approx ${V.pct(v.post)}\\,\\% \\). Si la enfermedad fuera <strong>mucho más frecuente</strong> y el test no cambiara, ¿qué pasaría con \\( P(\\text{enf}|+) \\)?`,
+        prompt: `${fraud(p, V)}<br>Con estos datos, \\( P(\\text{fraude}|\\text{señalada}) \\approx ${V.pct(v.post)}\\,\\% \\). Si el fraude fuera <strong>mucho más frecuente</strong> y el sistema no cambiara, ¿qué pasaría con esa probabilidad?`,
         options: [
-          'No cambiaría, porque la fiabilidad del test es la misma.',
+          'No cambiaría, porque el funcionamiento del sistema es el mismo.',
           'Aumentaría, porque la probabilidad previa pesa en el resultado.',
           'Disminuiría, porque habría más falsos positivos.',
-          'Pasaría a ser exactamente la sensibilidad del test.',
+          'Pasaría a ser exactamente el porcentaje de fraudes detectados.',
         ],
-        hint: 'La fórmula de Bayes combina el test con la probabilidad previa. Si cambia la previa, cambia el resultado.',
-        explanation: 'El posterior depende del test y de la probabilidad previa: con más enfermos, los positivos verdaderos pesan más frente a los falsos positivos y \\( P(\\text{enf}|+) \\) sube. Pensar que solo cuenta el test es olvidar la tasa base.',
+        hint: 'Bayes combina el comportamiento del sistema con la frecuencia previa del fraude.',
+        explanation: 'El posterior depende del detector y de la probabilidad previa: con más operaciones fraudulentas, las alertas verdaderas pesan más frente a las falsas y \\( P(\\text{fraude}|\\text{señalada}) \\) aumenta.',
       }),
     },
   };

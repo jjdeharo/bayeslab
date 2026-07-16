@@ -13,6 +13,26 @@
       + `i dona positiu en un <strong>${V.pct(p.fp)} %</strong> de les persones sanes (falsos positius).`;
   }
 
+  function weather(p, V) {
+    return `Plou el <strong>${V.pct(p.pr)} %</strong> dels dies. La predicció anuncia pluja en el <strong>${V.pct(p.se)} %</strong> dels dies plujosos i també en el <strong>${V.pct(p.fp)} %</strong> dels dies sense pluja.`;
+  }
+
+  function spam(p, V) {
+    return `El <strong>${V.pct(p.pr)} %</strong> dels missatges és correu brossa. El filtre marca el <strong>${V.pct(p.se)} %</strong> del correu brossa i també el <strong>${V.pct(p.fp)} %</strong> dels missatges legítims.`;
+  }
+
+  function alarm(p, V) {
+    return `Hi ha una intrusió en el <strong>${V.pct(p.pr)} %</strong> de les nits. L'alarma s'activa en el <strong>${V.pct(p.se)} %</strong> de les nits amb intrusió i en el <strong>${V.pct(p.fp)} %</strong> de les nits sense intrusió.`;
+  }
+
+  function fraud(p, V) {
+    return `El <strong>${V.pct(p.pr)} %</strong> de les operacions és fraudulent. El sistema assenyala el <strong>${V.pct(p.se)} %</strong> dels fraus i també el <strong>${V.pct(p.fp)} %</strong> de les operacions legítimes.`;
+  }
+
+  function classifier(p, V) {
+    return `Una espècie protegida apareix en el <strong>${V.pct(p.pr)} %</strong> de les imatges d'una càmera. Una IA la identifica en el <strong>${V.pct(p.se)} %</strong> de les imatges on apareix i també assenyala erròniament el <strong>${V.pct(p.fp)} %</strong> de les imatges on no apareix.`;
+  }
+
   return {
     code: 'ca',
     name: 'Català',
@@ -450,9 +470,9 @@
         explanation: `\\( P(\\text{malalt} \\cap +) = P(\\text{malalt})\\cdot P(+|\\text{malalt}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} = ${V.num(v.answer)} \\). Recórrer una branca és multiplicar, no sumar.`,
       }),
       rp02: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Quina proporció de la població està <strong>malalta però dona negatiu</strong> (un fals negatiu)?`,
-        hint: 'Branca: malalt i després negatiu. P(negatiu | malalt) és el complementari de la sensibilitat.',
-        explanation: `\\( P(\\text{malalt} \\cap -) = ${V.numTex(p.pr)}\\cdot(1-${V.numTex(p.se)}) = ${V.numTex(p.pr)}\\cdot${V.numTex(1 - p.se)} = ${V.num(v.answer)} \\).`,
+        prompt: `${weather(p, V)}<br>Quina proporció dels dies <strong>plou però la predicció no anuncia pluja</strong>?`,
+        hint: 'Branca: primer dia plujós i després predicció sense pluja. La segona probabilitat és el complementari.',
+        explanation: `\\( P(\\text{pluja} \\cap \\text{no anuncia}) = ${V.numTex(p.pr)}\\cdot(1-${V.numTex(p.se)}) = ${V.numTex(p.pr)}\\cdot${V.numTex(1 - p.se)} = ${V.num(v.answer)} \\).`,
       }),
       rp03: (p, v, V) => ({
         prompt: `Una taula recull ${p.total} persones segons tinguin la condició <strong>H</strong> i segons el resultat <strong>E</strong>:
@@ -464,9 +484,9 @@
         explanation: `Amb E hi ha \\( ${p.he}+${p.nhe}=${v.ne} \\), i d'aquestes \\( ${p.he} \\) tenen H: \\( P(H|E) = \\dfrac{${p.he}}{${v.ne}} = ${V.num(v.answer)} \\). Dividir per la fila H (${v.nh}) donaria \\( P(E|H) \\).`,
       }),
       rp04: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Quina proporció de la població està <strong>sana però dona positiu</strong> (un fals positiu)?`,
-        hint: 'Branca dels sans: P(sa) per P(positiu | sa). P(sa) = 1 − P(malalt).',
-        explanation: `\\( P(\\text{sa} \\cap +) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
+        prompt: `${spam(p, V)}<br>Quina proporció de tots els missatges és <strong>legítima però acaba marcada com a correu brossa</strong>?`,
+        hint: 'Branca dels missatges legítims: P(legítim) per P(marcat | legítim).',
+        explanation: `\\( P(\\text{legítim} \\cap \\text{marcat}) = (1-${V.numTex(p.pr)})\\cdot${V.numTex(p.fp)} = ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\).`,
       }),
       rp05: (p, v, V) => ({
         prompt: `En un taller, la màquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de les peces i la màquina B la resta. Surten defectuoses el <strong>${V.pct(p.c1)} %</strong> de les peces d'A i el <strong>${V.pct(p.c2)} %</strong> de les de B. Triada una peça a l'atzar, quina és la probabilitat que sigui <strong>de B i defectuosa</strong>?`,
@@ -476,9 +496,9 @@
 
       // --- Bayes: probabilitat total ---
       tp01: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Quina és la probabilitat que una persona qualsevol <strong>doni positiu</strong>, \\( P(+) \\)?`,
-        hint: 'Suma les dues branques que porten a positiu: la dels malalts i la dels sans.',
-        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). No n'hi ha prou amb la branca dels malalts: els sans també donen positius.`,
+        prompt: `${alarm(p, V)}<br>Quina és la probabilitat total que l'alarma <strong>s'activi una nit qualsevol</strong>?`,
+        hint: 'Suma les dues branques que activen l’alarma: amb intrusió i sense intrusió.',
+        explanation: `\\( P(\\text{alarma}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Cal incloure tant les alarmes veritables com les falses.`,
       }),
       tp02: (p, v, V) => ({
         prompt: `${disease(p, V)}<br>Calcula \\( P(+) \\), la probabilitat total de donar positiu.`,
@@ -491,9 +511,9 @@
         explanation: `\\( P(\\text{premi}) = ${V.numTex(p.w1)}\\cdot${V.numTex(p.c1)} + ${V.numTex(v.w2)}\\cdot${V.numTex(p.c2)} = ${V.num(v.answer)} \\).`,
       }),
       tp04: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Amb una malaltia tan rara, calcula la probabilitat total de positiu \\( P(+) \\) (fixa't en quant pesa la branca dels sans).`,
-        hint: 'La branca dels sans, encara que cadascun falli poc, és enorme perquè gairebé tots estan sans.',
-        explanation: `\\( P(+) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). La branca dels sans pot aportar molts falsos positius perquè hi ha moltíssimes més persones sanes que malaltes.`,
+        prompt: `${fraud(p, V)}<br>Calcula la probabilitat total que una operació sigui <strong>assenyalada pel sistema</strong>.`,
+        hint: 'Suma les operacions fraudulentes assenyalades i les legítimes assenyalades per error.',
+        explanation: `\\( P(\\text{assenyalada}) = ${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)} = ${V.num(v.answer)} \\). Les operacions legítimes poden aportar moltes alertes perquè són molt més nombroses.`,
       }),
       tp05: (p, v, V) => ({
         prompt: `Una botiga rep articles de tres proveïdors: el <strong>${V.pct(p.w1)} %</strong> del primer, el <strong>${V.pct(p.w2)} %</strong> del segon i la resta del tercer. Presenten defectes el <strong>${V.pct(p.c1)} %</strong>, el <strong>${V.pct(p.c2)} %</strong> i el <strong>${V.pct(p.c3)} %</strong> dels seus articles, respectivament. Quina és la probabilitat que un article triat a l'atzar sigui <strong>defectuós</strong>?`,
@@ -508,19 +528,19 @@
         explanation: `\\( P(\\text{malalt}|+) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)} + ${V.numTex(1 - p.pr)}\\cdot${V.numTex(p.fp)}} = ${V.num(v.answer)} \\). La sensibilitat (${V.pct(p.se)} %) no és la resposta.`,
       }),
       bf02: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Calcula \\( P(\\text{malalt}|+) \\) amb la fórmula de Bayes.`,
-        hint: 'El denominador és P(+) complet, incloent-hi els falsos positius dels sans.',
-        explanation: `\\( P(\\text{malalt}|+) = \\dfrac{${V.numTex(v.num)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\). Si el denominador fos només el numerador, sortiria el 100 %: falta la branca dels sans.`,
+        prompt: `${spam(p, V)}<br>Si un missatge ha estat marcat, calcula \\( P(\\text{correu brossa}|\\text{marcat}) \\) amb Bayes.`,
+        hint: 'El denominador inclou tots els missatges marcats: correu brossa i missatges legítims.',
+        explanation: `\\( P(\\text{brossa}|\\text{marcat}) = \\dfrac{${V.numTex(v.num)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\). Fer servir només el numerador oblidaria els missatges legítims marcats per error.`,
       }),
       bf03: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Quina és \\( P(\\text{malalt}|+) \\)? Distingeix-la bé de \\( P(+|\\text{malalt}) \\).`,
-        hint: 'Et demanen P(malalt | positiu), no P(positiu | malalt). No són el mateix.',
-        explanation: `\\( P(\\text{malalt}|+) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\), molt diferent de \\( P(+|\\text{malalt}) = ${V.pct(p.se)}\\,\\% \\).`,
+        prompt: `${weather(p, V)}<br>Si la predicció anuncia pluja, quina és \\( P(\\text{pluja}|\\text{anuncia pluja}) \\)?`,
+        hint: 'Et demanen la probabilitat de pluja donada la predicció, no la probabilitat que la predicció l’encerti quan plou.',
+        explanation: `\\( P(\\text{pluja}|\\text{anuncia}) = \\dfrac{${V.numTex(p.pr)}\\cdot${V.numTex(p.se)}}{${V.numTex(V.totalProbability(p.pr, p.se, p.fp))}} = ${V.num(v.answer)} \\), diferent de \\( P(\\text{anuncia}|\\text{pluja}) = ${V.pct(p.se)}\\,\\% \\).`,
       }),
       bf04: (p, v, V) => ({
-        prompt: `En una ciutat de <strong>${p.total}</strong> habitants, <strong>${p.ill}</strong> tenen la malaltia. El test detecta un <strong>${V.pct(p.se)} %</strong> dels malalts i dona positiu en un <strong>${V.pct(p.fp)} %</strong> dels sans. Si algú dona positiu, quina és la probabilitat que estigui malalt?`,
-        hint: 'Compta positius: malalts que encerten i sans que fallen. Malalt entre el total de positius.',
-        explanation: `Positius certs: \\( ${v.truePos} \\); falsos positius: \\( ${v.falsePos} \\). \\( P(\\text{malalt}|+) = \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
+        prompt: `En una competició participen <strong>${p.total}</strong> esportistes i <strong>${p.ill}</strong> han fet servir una substància prohibida. El control detecta el <strong>${V.pct(p.se)} %</strong> dels qui l’han fet servir i dona positiu en el <strong>${V.pct(p.fp)} %</strong> dels qui no l’han fet servir. Si un control dona positiu, quina és la probabilitat que l’esportista hagi fet servir la substància?`,
+        hint: 'Compta positius veritables i positius d’esportistes nets. Després divideix els veritables entre tots els positius.',
+        explanation: `Positius veritables: \\( ${v.truePos} \\); positius d’esportistes nets: \\( ${v.falsePos} \\). La probabilitat demanada és \\( \\dfrac{${v.truePos}}{${v.truePos}+${v.falsePos}} = ${V.num(v.answer)} \\).`,
       }),
       bf05: (p, v, V) => ({
         prompt: `La màquina A fabrica el <strong>${V.pct(p.w1)} %</strong> de les peces i la B la resta. Surten defectuoses el <strong>${V.pct(p.c1)} %</strong> de les peces d'A i el <strong>${V.pct(p.c2)} %</strong> de les de B. Si una peça triada a l'atzar <strong>resulta defectuosa</strong>, quina és la probabilitat que l'hagi fabricada <strong>A</strong>?`,
@@ -552,9 +572,9 @@
         explanation: `\\( P(+|\\text{malalt}) \\) parteix dels malalts i mesura quants donen positiu. Dir que «el ${V.pct(p.se)} % dels positius estan malalts» és \\( P(\\text{malalt}|+) \\): la condicional invertida.`,
       }),
       in03: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Tot i que el test és fiable, quina és realment \\( P(\\text{malalt}|+) \\) després d'un positiu?`,
-        hint: 'Aplica Bayes: combina la probabilitat prèvia amb la fiabilitat del test.',
-        explanation: `\\( P(\\text{malalt}|+) = ${V.num(v.answer)} \\), lluny del ${V.pct(p.se)} % de sensibilitat. La probabilitat prèvia baixa arrossega el resultat cap avall.`,
+        prompt: `${classifier(p, V)}<br>Si la IA assenyala una imatge, quina és realment \\( P(\\text{espècie present}|\\text{assenyalada}) \\)?`,
+        hint: 'Aplica Bayes: combina la freqüència prèvia de l’espècie amb el comportament de la IA.',
+        explanation: `\\( P(\\text{espècie}|\\text{assenyalada}) = ${V.num(v.answer)} \\), diferent del ${V.pct(p.se)} % de detecció. La baixa freqüència inicial de l’espècie influeix molt en el resultat.`,
       }),
       in04: (p, v, V) => ({
         prompt: `${disease(p, V)}<br>Després d'un primer positiu, \\( P(\\text{malalt}) \\) puja a \\( ${V.num(v.post1)} \\). Repeteixes un test independent i <strong>torna a donar positiu</strong>. Quina és ara la probabilitat d'estar malalt?`,
@@ -562,15 +582,15 @@
         explanation: `Amb prior \\( ${V.num(v.post1)} \\): \\( P(\\text{malalt}|++) = ${V.num(v.answer)} \\). Dues evidències independents s'acumulen, per això ara sí que puja molt.`,
       }),
       in05: (p, v, V) => ({
-        prompt: `${disease(p, V)}<br>Amb aquestes dades, \\( P(\\text{malalt}|+) \\approx ${V.pct(v.post)}\\,\\% \\). Si la malaltia fos <strong>molt més freqüent</strong> i el test no canviés, què passaria amb \\( P(\\text{malalt}|+) \\)?`,
+        prompt: `${fraud(p, V)}<br>Amb aquestes dades, \\( P(\\text{frau}|\\text{assenyalada}) \\approx ${V.pct(v.post)}\\,\\% \\). Si el frau fos <strong>molt més freqüent</strong> i el sistema no canviés, què passaria amb aquesta probabilitat?`,
         options: [
-          'No canviaria, perquè la fiabilitat del test és la mateixa.',
+          'No canviaria, perquè el funcionament del sistema és el mateix.',
           'Augmentaria, perquè la probabilitat prèvia pesa en el resultat.',
           'Disminuiria, perquè hi hauria més falsos positius.',
-          'Passaria a ser exactament la sensibilitat del test.',
+          'Passaria a ser exactament el percentatge de fraus detectats.',
         ],
-        hint: 'La fórmula de Bayes combina el test amb la probabilitat prèvia. Si canvia la prèvia, canvia el resultat.',
-        explanation: 'El posterior depèn del test i de la probabilitat prèvia: amb més malalts, els positius vertaders pesen més davant dels falsos positius i \\( P(\\text{malalt}|+) \\) puja. Pensar que només compta el test és oblidar la taxa base.',
+        hint: 'Bayes combina el comportament del sistema amb la freqüència prèvia del frau.',
+        explanation: 'El posterior depèn del detector i de la probabilitat prèvia: amb més operacions fraudulentes, les alertes veritables pesen més davant de les falses i \\( P(\\text{frau}|\\text{assenyalada}) \\) augmenta.',
       }),
     },
   };
